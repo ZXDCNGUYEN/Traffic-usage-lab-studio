@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camera AI | Traffic Usage Lab</title>
+  <script src="./shell.js"></script>
+  <link rel="stylesheet" href="./style.css">
+  
+  <script src="./common.js" defer></script><script src="./camera.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Đến nội dung</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html" aria-label="Traffic Usage Lab, trang chủ">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Traffic Usage Lab</span>
+      </a>
+      <nav aria-label="Điều hướng chính"><a href="./index.html">Tổng quan</a><a href="./map.html">Bản đồ</a><a href="./simulation.html">Mô phỏng &amp; VSL</a><a href="./forecast.html">Dự báo ML</a><a href="./camera.html" aria-current="page">Camera AI</a><a href="./assistant.html">Trợ lý</a><a href="./account.html">Tài khoản</a><a href="./library.html">Thư viện</a><a href="./admin.html" id="admin-nav" hidden>Quản trị</a></nav>
+      <button type="button" class="button button-outline theme-toggle" id="theme-toggle" aria-pressed="false">Giao diện tối</button>
+    </div>
+  </header>
+  <main id="content">
+<section class="tool-page wrap">
+  <div class="tool-heading">
+    <h1>Camera AI</h1>
+    <p>Quan sát phương tiện, thời tiết, chướng ngại và số đèn tín hiệu nhìn thấy qua webcam.</p>
+  </div>
+  <div class="split-tool">
+    <section class="panel">
+      <h2>Thiết lập phiên camera</h2>
+      <form id="camera-form" class="stack-form">
+        <label>Camera của bạn<select id="camera-record" required disabled><option value="">Đang tải tài khoản…</option></select></label>
+        <p id="camera-owner" class="muted"></p>
+        <a href="./account.html" class="account-link">Mở tài khoản để đăng nhập hoặc tạo mã camera</a>
+        <label>Vị trí<select id="camera-location"><option value="">Địa điểm mới</option></select></label>
+        <label id="camera-new-label">Tên địa điểm mới<input id="camera-new" maxlength="90" placeholder="Nhập tên địa điểm"></label>
+        <fieldset class="camera-models" aria-describedby="camera-model-help">
+          <legend>Model ảnh Teachable Machine</legend>
+          <p id="camera-model-help" class="muted">Dán link model cho từng mục cần dùng.</p>
+          <label>Loại phương tiện<input type="text" id="model-vehicles" placeholder="https://teachablemachine.withgoogle.com/models/…/"></label>
+          <label>Thời tiết<input type="text" id="model-weather" placeholder="https://teachablemachine.withgoogle.com/models/…/"></label>
+          <label>Chướng ngại<input type="text" id="model-obstacles" placeholder="https://teachablemachine.withgoogle.com/models/…/"></label>
+        </fieldset>
+        <label class="camera-toggle"><input type="checkbox" id="count-lights" checked> Đếm đèn giao thông trong khung hình</label>
+        <label class="camera-toggle"><input type="checkbox" id="measure-audio"> Đo mức âm thanh qua mic</label>
+        <div class="actions compact-actions">
+          <button type="submit" id="camera-start" class="button button-primary" disabled>Bật webcam</button>
+          <button type="button" id="camera-stop" class="button button-outline" disabled>Dừng</button>
+        </div>
+      </form>
+      <div class="actions compact-actions">
+        <button type="button" id="save-camera-readings" class="button button-outline" disabled>Lưu số đo</button>
+        <button type="button" id="make-device-token" class="button button-outline" disabled>Tạo token IoT</button>
+        <a class="button button-quiet" id="camera-library" href="./library.html">Xem thư viện</a>
+      </div>
+      <p class="status" id="camera-saved" role="status"></p>
+      <p class="status" id="device-token-output" hidden></p>
+      <p class="status" id="camera-status" role="status">Chọn camera và vị trí để bắt đầu.</p>
+    </section>
+    <section class="panel">
+      <h2 id="camera-preview-title">Khung hình</h2>
+      <div class="camera-screen">
+        <p id="camera-empty">Webcam đang tắt</p>
+        <canvas id="camera-preview" width="640" height="400" aria-label="Khung hình đã phân tích" hidden></canvas>
+      </div>
+      <video id="camera-video" autoplay playsinline muted hidden></video>
+      <div class="camera-readings">
+        <section aria-labelledby="camera-vehicles-title">
+          <h3 id="camera-vehicles-title">Phương tiện</h3>
+          <ul id="camera-vehicles" class="prediction-list"><li>Chưa có kết quả</li></ul>
+        </section>
+        <section aria-labelledby="camera-lights-title">
+          <h3 id="camera-lights-title">Đèn giao thông</h3>
+          <p class="camera-light-count"><strong id="camera-lights">—</strong> <span>đèn trong khung hình</span></p>
+        </section>
+        <section aria-labelledby="camera-weather-title">
+          <h3 id="camera-weather-title">Thời tiết</h3>
+          <ul id="camera-weather" class="prediction-list"><li>Chưa nạp model</li></ul>
+        </section>
+        <section aria-labelledby="camera-obstacles-title">
+          <h3 id="camera-obstacles-title">Chướng ngại</h3>
+          <ul id="camera-obstacles" class="prediction-list"><li>Chưa nạp model</li></ul>
+        </section>
+        <section aria-labelledby="camera-audio-title">
+          <h3 id="camera-audio-title">Âm thanh môi trường</h3>
+          <p class="camera-light-count"><strong id="camera-audio">—</strong> <span>RMS tương đối (0–1)</span></p>
+        </section>
+      </div>
+    </section>
+  </div>
+</section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="./index.html">Traffic Usage Lab</a>
+      <span>Nền tảng phân tích giao thông</span>
+    </div>
+  </footer>
+</body>
+</html>

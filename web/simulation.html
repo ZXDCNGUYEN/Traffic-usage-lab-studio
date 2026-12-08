@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mô phỏng &amp; VSL | Traffic Usage Lab</title>
+  <script src="./shell.js"></script>
+  <link rel="stylesheet" href="./style.css">
+  
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Đến nội dung</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html" aria-label="Traffic Usage Lab, trang chủ">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Traffic Usage Lab</span>
+      </a>
+      <nav aria-label="Điều hướng chính"><a href="./index.html">Tổng quan</a><a href="./map.html">Bản đồ</a><a href="./simulation.html" aria-current="page">Mô phỏng &amp; VSL</a><a href="./forecast.html">Dự báo ML</a><a href="./camera.html">Camera AI</a><a href="./assistant.html">Trợ lý</a><a href="./account.html">Tài khoản</a><a href="./library.html">Thư viện</a><a href="./admin.html" id="admin-nav" hidden>Quản trị</a></nav>
+      <button type="button" class="button button-outline theme-toggle" id="theme-toggle" aria-pressed="false">Giao diện tối</button>
+    </div>
+  </header>
+  <main id="content">
+    <section class="simulation" id="mo-phong" aria-labelledby="simulation-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow plain">BẢNG ĐIỀU KHIỂN</p>
+            <h2 id="simulation-title">Phát lại giao thông</h2>
+          </div>
+          <p class="section-note">Chọn ngày, khung giờ và kịch bản khi có dữ liệu phát lại.</p>
+        </div>
+
+        <div class="dashboard">
+          <div class="dashboard-main">
+            <div class="filters">
+              <label>Ngày dữ liệu
+                <select id="date" disabled><option>Chưa có dữ liệu</option></select>
+              </label>
+              <label>Khung giờ
+                <select id="window" disabled><option>Chưa có dữ liệu</option></select>
+              </label>
+              <label>Kịch bản
+                <select id="scenario" disabled><option>Chưa có kịch bản</option></select>
+              </label>
+            </div>
+            <div class="metrics">
+              <div><span>Số xe qua</span><strong id="total-count">—</strong></div>
+              <div><span>Tốc độ trung bình</span><strong id="avg-speed">—</strong></div>
+              <div><span>Hàng chờ dài nhất</span><strong id="peak-queue">—</strong></div>
+            </div>
+
+            <div class="chart">
+              <div class="chart-heading">
+                <h3>Lưu lượng theo phút</h3>
+                <span id="frame-count">—</span>
+              </div>
+              <div id="volume-chart" class="bars" aria-hidden="true"></div>
+              <div class="axis"><span id="first-time">—</span><span id="last-time">—</span></div>
+            </div>
+
+            <div class="player">
+              <button type="button" id="play" class="button button-primary" disabled>Phát lại</button>
+              <input id="seek" type="range" min="0" max="0" value="0" aria-label="Chọn phút phát lại" disabled>
+              <output id="current-time" for="seek">--:--</output>
+            </div>
+            <p id="data-status" class="status" role="status">Đang đọc dữ liệu mô phỏng…</p>
+            <noscript><p class="status">Bật JavaScript để sử dụng bảng mô phỏng.</p></noscript>
+          </div>
+
+          <aside class="vsl" aria-labelledby="vsl-title">
+            <div>
+              <p class="eyebrow plain">TRẠNG THÁI MÔ PHỎNG</p>
+              <h3 id="vsl-title">Biển cảnh báo &amp; VSL</h3>
+            </div>
+            <div class="signal" id="signal" data-warning="off">
+              <span class="signal-icon" aria-hidden="true">!</span>
+              <span id="warning-text">—</span>
+            </div>
+            <div class="speed-row">
+              <span>Giới hạn tốc độ</span>
+              <strong id="speed-limit">—</strong>
+            </div>
+            <div class="speed-row queue-row">
+              <span>Hàng chờ hiện tại</span>
+              <strong id="current-queue">—</strong>
+            </div>
+            <p id="control-reason" class="control-reason">Thông tin điều khiển sẽ hiện theo mốc dữ liệu.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="./index.html">Traffic Usage Lab</a>
+      <span>Nền tảng phân tích giao thông</span>
+    </div>
+  </footer>
+</body>
+</html>

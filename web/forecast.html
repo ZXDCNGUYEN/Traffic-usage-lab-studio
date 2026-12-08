@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dự báo ML | Traffic Usage Lab</title>
+  <script src="./shell.js"></script>
+  <link rel="stylesheet" href="./style.css">
+  
+  <script src="./common.js" defer></script><script src="./forecast.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Đến nội dung</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html" aria-label="Traffic Usage Lab, trang chủ">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Traffic Usage Lab</span>
+      </a>
+      <nav aria-label="Điều hướng chính"><a href="./index.html">Tổng quan</a><a href="./map.html">Bản đồ</a><a href="./simulation.html">Mô phỏng &amp; VSL</a><a href="./forecast.html" aria-current="page">Dự báo ML</a><a href="./camera.html">Camera AI</a><a href="./assistant.html">Trợ lý</a><a href="./account.html">Tài khoản</a><a href="./library.html">Thư viện</a><a href="./admin.html" id="admin-nav" hidden>Quản trị</a></nav>
+      <button type="button" class="button button-outline theme-toggle" id="theme-toggle" aria-pressed="false">Giao diện tối</button>
+    </div>
+  </header>
+  <main id="content">
+<section class="tool-page wrap">
+  <div class="tool-heading">
+    <h1>Dự báo giao thông</h1>
+    <p>Huấn luyện từ dữ liệu theo phút để dự báo điều kiện giao thông đã cấu hình.</p>
+  </div>
+  <div class="split-tool">
+    <section class="panel" aria-labelledby="forecast-input-title">
+      <h2 id="forecast-input-title">Chọn điểm và mốc quan sát</h2>
+      <form id="forecast-form" class="stack-form">
+        <label>Vị trí<select id="forecast-location" required disabled><option>Đang tải…</option></select></label>
+        <label>Mốc quan sát<select id="forecast-time" required disabled><option>Đang tải…</option></select></label>
+        <button class="button button-primary" id="forecast-submit" disabled>Chạy dự báo</button>
+      </form>
+      <p class="status" id="forecast-status" role="status"></p>
+    </section>
+    <section class="panel" aria-labelledby="forecast-result-title">
+      <h2 id="forecast-result-title">Kết quả dự báo</h2>
+      <p class="muted" id="forecast-empty">Chọn vị trí và mốc quan sát để chạy mô hình.</p>
+      <div hidden id="forecast-result">
+        <div class="forecast-score"><strong id="probability"></strong><span>Xác suất do mô hình ước lượng</span></div>
+        <p id="forecast-target" class="muted"></p>
+        <p id="forecast-context" class="muted"></p>
+        <dl class="facts" id="forecast-metrics"></dl>
+        <p class="status" id="forecast-evaluation"></p>
+      </div>
+    </section>
+  </div>
+</section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="./index.html">Traffic Usage Lab</a>
+      <span>Nền tảng phân tích giao thông</span>
+    </div>
+  </footer>
+</body>
+</html>

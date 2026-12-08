@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bản đồ | Traffic Usage Lab</title>
+  <script src="./shell.js"></script>
+  <link rel="stylesheet" href="./style.css">
+  
+  <script src="./common.js" defer></script><script src="./map.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Đến nội dung</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html" aria-label="Traffic Usage Lab, trang chủ">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Traffic Usage Lab</span>
+      </a>
+      <nav aria-label="Điều hướng chính"><a href="./index.html">Tổng quan</a><a href="./map.html" aria-current="page">Bản đồ</a><a href="./simulation.html">Mô phỏng &amp; VSL</a><a href="./forecast.html">Dự báo ML</a><a href="./camera.html">Camera AI</a><a href="./assistant.html">Trợ lý</a><a href="./account.html">Tài khoản</a><a href="./library.html">Thư viện</a><a href="./admin.html" id="admin-nav" hidden>Quản trị</a></nav>
+      <button type="button" class="button button-outline theme-toggle" id="theme-toggle" aria-pressed="false">Giao diện tối</button>
+    </div>
+  </header>
+  <main id="content">
+<section class="tool-page wrap">
+  <div class="tool-heading"><h1>Bản đồ trọng điểm</h1><p>Chọn khu vực để duyệt các điểm trọng yếu và xem hồ sơ vị trí.</p></div>
+  <div class="area-controls">
+    <label>Khu vực<select id="area" disabled><option>Đang tải…</option></select></label>
+    <p id="coverage" class="section-note"></p>
+  </div>
+  <div class="map-layout">
+    <section class="panel" aria-labelledby="locations-title">
+      <div class="panel-heading"><h2 id="locations-title">Danh sách vị trí</h2><span id="location-count"></span></div>
+      <div id="location-list" class="location-list"></div>
+      <div class="actions compact-actions">
+        <button type="button" id="previous-location" class="button button-outline" disabled>Điểm trước</button>
+        <button type="button" id="next-location" class="button button-outline" disabled>Điểm sau</button>
+        <button type="button" id="play-locations" class="button button-quiet" aria-pressed="false" disabled>Phát danh sách</button>
+      </div>
+    </section>
+    <div>
+      <div id="geo-map" class="geo-map" data-empty role="region" aria-label="Bản đồ các điểm giao thông">
+        <p id="map-message" class="map-message" role="status">Đang tải bản đồ…</p>
+      </div>
+      <section id="location-detail" class="panel location-detail" hidden aria-labelledby="location-title">
+        <div class="panel-heading"><h2 id="location-title"></h2><span id="location-kind" class="tag"></span></div>
+        <p id="location-summary" class="muted"></p>
+        <dl class="facts" id="location-facts"></dl>
+        <div class="actions compact-actions">
+          <a class="button button-primary" id="location-forecast" href="./forecast.html">Dự báo tại đây</a>
+          <a class="button button-outline" id="location-camera" href="./camera.html">Mở camera</a>
+          <a class="button button-quiet" id="location-assistant" href="./assistant.html">Hỏi trợ lý</a>
+        </div>
+      </section>
+    </div>
+  </div>
+  <p class="status" id="map-status" role="status"></p>
+</section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="./index.html">Traffic Usage Lab</a>
+      <span>Nền tảng phân tích giao thông</span>
+    </div>
+  </footer>
+</body>
+</html>

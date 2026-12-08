@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: traffic-usage-lab-studio
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server_online.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: TRAFFIC_TURNSTILE_TEST
+        value: '0'
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: TURNSTILE_SITE_KEY
+        sync: false
+      - key: TURNSTILE_SECRET_KEY
+        sync: false
+      - key: TRAFFIC_OWNER_EMAIL
+        sync: false
+      - key: TRAFFIC_OWNER_PASSWORD
+        sync: false

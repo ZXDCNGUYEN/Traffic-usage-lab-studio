@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trợ lý | Traffic Usage Lab</title>
+  <script src="./shell.js"></script>
+  <link rel="stylesheet" href="./style.css">
+  
+  <script src="./common.js" defer></script><script src="./assistant.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Đến nội dung</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html" aria-label="Traffic Usage Lab, trang chủ">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Traffic Usage Lab</span>
+      </a>
+      <nav aria-label="Điều hướng chính"><a href="./index.html">Tổng quan</a><a href="./map.html">Bản đồ</a><a href="./simulation.html">Mô phỏng &amp; VSL</a><a href="./forecast.html">Dự báo ML</a><a href="./camera.html">Camera AI</a><a href="./assistant.html" aria-current="page">Trợ lý</a><a href="./account.html">Tài khoản</a><a href="./library.html">Thư viện</a><a href="./admin.html" id="admin-nav" hidden>Quản trị</a></nav>
+      <button type="button" class="button button-outline theme-toggle" id="theme-toggle" aria-pressed="false">Giao diện tối</button>
+    </div>
+  </header>
+  <main id="content">
+    <section class="tool-page wrap">
+      <div class="tool-heading">
+        <h1>Trợ lý giao thông</h1>
+        <p>Hỏi về dữ liệu đã ghi nhận hoặc đính kèm kết quả đối chiếu từ thư viện.</p>
+      </div>
+      <div class="panel chat-panel">
+        <p id="assistant-status" class="status" role="status">Đang kiểm tra Gemini…</p>
+        <p id="assistant-login" hidden><a class="account-link" href="./account.html">Đăng nhập để dùng trợ lý</a></p>
+        <div class="chat-log" id="chat-log" role="log" aria-label="Hội thoại" aria-live="polite"></div>
+        <form id="assistant-form" class="stack-form">
+          <div class="chat-context">
+            <label>Vị trí trên bản đồ<select id="assistant-location" disabled><option>Đang tải…</option></select></label>
+            <label>Vị trí đối chiếu<input id="compare-place" maxlength="100" placeholder="Tên hoặc mã vị trí"></label>
+          </div>
+          <p class="status" id="compare-period" hidden></p>
+          <label>Tin nhắn<textarea id="question" rows="3" required maxlength="1200" placeholder="Nhập câu hỏi hoặc dùng mic"></textarea></label>
+          <div class="actions compact-actions">
+            <button type="button" class="button button-outline" id="voice-input" aria-pressed="false">Dùng mic</button>
+            <button type="submit" class="button button-primary" id="ask" disabled>Gửi</button>
+          </div>
+          <p class="status" id="voice-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="./index.html">Traffic Usage Lab</a>
+      <span>Nền tảng phân tích giao thông</span>
+    </div>
+  </footer>
+</body>
+</html>

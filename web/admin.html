@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản trị | Traffic Usage Lab</title>
+  <script src="./shell.js"></script>
+  <link rel="stylesheet" href="./style.css">
+  
+  <script src="./common.js" defer></script><script src="./admin.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Đến nội dung</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html" aria-label="Traffic Usage Lab, trang chủ">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Traffic Usage Lab</span>
+      </a>
+      <nav aria-label="Điều hướng chính"><a href="./index.html">Tổng quan</a><a href="./map.html">Bản đồ</a><a href="./simulation.html">Mô phỏng &amp; VSL</a><a href="./forecast.html">Dự báo ML</a><a href="./camera.html">Camera AI</a><a href="./assistant.html">Trợ lý</a><a href="./account.html">Tài khoản</a><a href="./library.html">Thư viện</a><a href="./admin.html" id="admin-nav" aria-current="page">Quản trị</a></nav>
+      <button type="button" class="button button-outline theme-toggle" id="theme-toggle" aria-pressed="false">Giao diện tối</button>
+    </div>
+  </header>
+  <main id="content">
+    <section class="tool-page wrap">
+      <div class="tool-heading">
+        <h1>Quản trị truy cập</h1>
+        <p>Xem các trình duyệt đã mở trang, tài khoản và thời điểm truy cập gần nhất.</p>
+      </div>
+      <button class="button button-outline" id="admin-refresh" type="button">Cập nhật danh sách</button>
+      <p class="status" id="admin-status" role="status">Đang tải lượt truy cập…</p>
+      <div class="library-content">
+        <section class="panel">
+          <h2>Tài khoản</h2>
+          <div class="table-scroll"><table>
+            <thead><tr><th>Họ tên</th><th>Email</th><th>Trạng thái</th><th>Quản lý</th></tr></thead>
+            <tbody id="admin-users"></tbody>
+          </table></div>
+        </section>
+        <section class="panel">
+          <h2>Lượt truy cập theo trình duyệt</h2>
+          <div class="table-scroll"><table>
+            <thead><tr><th>Người truy cập</th><th>Vào gần nhất</th><th>Trang gần nhất</th><th>Lượt mở</th><th>Quản lý</th></tr></thead>
+            <tbody id="admin-visitors"></tbody>
+          </table></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="./index.html">Traffic Usage Lab</a>
+      <span>Nền tảng phân tích giao thông</span>
+    </div>
+  </footer>
+</body>
+</html>

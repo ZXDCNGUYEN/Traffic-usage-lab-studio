@@ -1,0 +1,8 @@
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+data/accounts.sqlite3*
+web/vendor/
+web/models/

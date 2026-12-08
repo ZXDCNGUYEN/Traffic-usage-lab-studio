@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="./common.js" defer></script><script src="./reviews.js" defer></script>
+  <title>Tổng quan | Traffic Usage Lab</title>
+  <script src="./shell.js"></script>
+  <link rel="stylesheet" href="./style.css">
+  
+
+</head>
+<body>
+  <a class="skip-link" href="#content">Đến nội dung</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html" aria-label="Traffic Usage Lab, trang chủ">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Traffic Usage Lab</span>
+      </a>
+      <nav aria-label="Điều hướng chính"><a href="./index.html" aria-current="page">Tổng quan</a><a href="./map.html">Bản đồ</a><a href="./simulation.html">Mô phỏng &amp; VSL</a><a href="./forecast.html">Dự báo ML</a><a href="./camera.html">Camera AI</a><a href="./assistant.html">Trợ lý</a><a href="./account.html">Tài khoản</a><a href="./library.html">Thư viện</a><a href="./admin.html" id="admin-nav" hidden>Quản trị</a></nav>
+      <button type="button" class="button button-outline theme-toggle" id="theme-toggle" aria-pressed="false">Giao diện tối</button>
+    </div>
+  </header>
+  <main id="content">
+    <section class="hero wrap" aria-labelledby="intro-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> HỆ THỐNG GIAO THÔNG</p>
+        <h1 id="intro-title">Nền tảng phân tích<br class="desktop-break"> giao thông<span class="period">.</span></h1>
+        <p class="intro">Traffic Usage Lab gom số liệu từ camera, cảm biến IoT và nguồn tham chiếu để người dùng quan sát giao thông, so sánh các thời điểm và thử phương án điều hành.</p>
+        <div class="actions">
+          <a class="button button-primary" href="./simulation.html">Khám phá mô phỏng</a>
+          <a class="button button-quiet" href="./map.html">Mở bản đồ</a>
+        </div>
+      </div>
+
+      <div class="platform-overview" aria-labelledby="platform-title">
+        <h2 id="platform-title">Cấu trúc hệ thống</h2>
+        <dl>
+          <div><dt>Dữ liệu</dt><dd>Hồ sơ vị trí, quan sát theo thời gian và camera.</dd></div>
+          <div><dt>Phân tích</dt><dd>Mô phỏng, mô hình dự báo và trợ lý giao thông.</dd></div>
+          <div><dt>Hiển thị</dt><dd>Bản đồ, thống kê và trạng thái biển cảnh báo.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+
+    <section class="architecture wrap module-home" aria-labelledby="home-modules">
+      <div class="section-heading"><h2 id="home-modules">Công cụ Traffic Usage Lab</h2></div>
+      <div class="module-grid">
+        <a class="module-tile" href="./map.html"><h3>Bản đồ trọng điểm</h3><p>Xem danh sách và hồ sơ của từng vị trí theo khu vực.</p></a>
+        <a class="module-tile" href="./forecast.html"><h3>Dự báo từ dữ liệu</h3><p>Huấn luyện mô hình từ dữ liệu quan sát theo biến và mục tiêu đã cấu hình.</p></a>
+        <a class="module-tile" href="./camera.html"><h3>Camera AI</h3><p>Phân tích phương tiện, thời tiết, chướng ngại và đèn tín hiệu.</p></a>
+        <a class="module-tile" href="./assistant.html"><h3>Trợ lý giao thông</h3><p>Hỏi về giao thông hoặc chọn hồ sơ vị trí để thêm ngữ cảnh.</p></a>
+      </div>
+    </section>
+      <section class="simulation" aria-labelledby="trust-title">
+      <div class="wrap">
+        <div class="section-heading"><h2 id="trust-title">Dữ liệu và phản hồi</h2></div>
+        <div class="split-tool">
+          <section class="panel">
+            <h2>Mức độ sử dụng</h2>
+            <dl id="public-metrics" class="facts"></dl>
+            <p class="status">Số liệu tính từ các lượt mở trang và đánh giá đã gửi đến máy chủ này.</p>
+          </section>
+          <section class="panel">
+            <h2>Căn cứ để kiểm chứng</h2>
+            <p class="muted">Thư viện hiển thị nguồn, mốc ghi nhận, số mẫu và đơn vị. Bạn có thể so dữ liệu tham chiếu với số đo của camera và xem phần giải thích của trợ lý.</p>
+            <a class="button button-quiet" href="./library.html">Xem thư viện</a>
+          </section>
+        </div>
+        <div class="library-content">
+          <section class="panel">
+            <h2>Đánh giá của người dùng</h2>
+            <p class="status" id="review-status" role="status">Đang tải đánh giá…</p>
+            <ul class="library-entries" id="reviews"></ul>
+            <p id="review-login" hidden><a class="account-link" href="./account.html">Đăng nhập để gửi nhận xét</a></p>
+            <form class="stack-form" id="review-form" hidden>
+              <label>Số sao<select id="review-stars" required>
+                <option value="">Chọn số sao</option><option value="5">5 sao</option><option value="4">4 sao</option>
+                <option value="3">3 sao</option><option value="2">2 sao</option><option value="1">1 sao</option>
+              </select></label>
+              <label>Nhận xét<textarea id="review-comment" maxlength="1000" rows="3" required></textarea></label>
+              <button class="button button-primary" id="review-submit">Công khai nhận xét cùng họ tên</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="./index.html">Traffic Usage Lab</a>
+      <span>Nền tảng phân tích giao thông</span>
+    </div>
+  </footer>
+</body>
+</html>

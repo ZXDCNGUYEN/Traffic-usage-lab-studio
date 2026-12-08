@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thư viện | Traffic Usage Lab</title>
+  <script src="./shell.js"></script>
+  <link rel="stylesheet" href="./style.css">
+  
+  <script src="./common.js" defer></script><script src="./library.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Đến nội dung</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html" aria-label="Traffic Usage Lab, trang chủ">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Traffic Usage Lab</span>
+      </a>
+      <nav aria-label="Điều hướng chính"><a href="./index.html">Tổng quan</a><a href="./map.html">Bản đồ</a><a href="./simulation.html">Mô phỏng &amp; VSL</a><a href="./forecast.html">Dự báo ML</a><a href="./camera.html">Camera AI</a><a href="./assistant.html">Trợ lý</a><a href="./account.html">Tài khoản</a><a href="./library.html" aria-current="page">Thư viện</a><a href="./admin.html" id="admin-nav" hidden>Quản trị</a></nav>
+      <button type="button" class="button button-outline theme-toggle" id="theme-toggle" aria-pressed="false">Giao diện tối</button>
+    </div>
+  </header>
+  <main id="content">
+    <section class="tool-page wrap">
+      <div class="tool-heading">
+        <h1>Thư viện dữ liệu</h1>
+        <p>Xem nguồn tham chiếu và đối chiếu với số đo camera hoặc thiết bị IoT của bạn.</p>
+      </div>
+      <p id="library-status" class="status" role="status">Đang tải thư viện…</p>
+      <p id="library-login" hidden><a class="account-link" href="./account.html">Đăng nhập để mở thư viện</a></p>
+      <div class="library-content" id="library-content" hidden>
+        <section class="panel">
+          <h2>Lọc theo vị trí và ngày</h2>
+          <form id="library-filter" class="stack-form inline-filters">
+            <label>Vị trí<input id="filter-place" maxlength="100" placeholder="Tên hoặc mã vị trí"></label>
+            <label>Từ ngày<input type="date" id="filter-start"></label>
+            <label>Đến ngày<input type="date" id="filter-end"></label>
+            <button class="button button-primary" id="filter-run">Đối chiếu</button>
+          </form>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><h2>So sánh số đo</h2><a class="button button-outline" id="library-assistant" href="./assistant.html" hidden>Hỏi trợ lý</a></div>
+          <p id="comparison-message" class="muted">Nhập vị trí để tính trung bình theo chỉ số.</p>
+          <div class="table-scroll" id="comparison-table" hidden>
+            <table><thead><tr><th>Chỉ số</th><th>Tham chiếu</th><th>Camera / IoT của bạn</th><th>Chênh lệch</th></tr></thead>
+            <tbody id="comparison-rows"></tbody></table>
+          </div>
+        </section>
+        <section class="panel">
+          <h2>Nguồn và quan sát</h2>
+          <ul class="library-entries" id="library-entries"></ul>
+        </section>
+        <section class="panel" id="reference-panel" hidden>
+          <h2>Thêm dữ liệu tham chiếu</h2>
+          <form class="stack-form reference-form" id="reference-form">
+            <label>Loại nguồn<select id="ref-kind"><option value="background">Dữ liệu nền</option><option value="internet">Nguồn Internet</option></select></label>
+            <label>Vị trí<input id="ref-place" required minlength="2" maxlength="100"></label>
+            <label>Tên nguồn<input id="ref-title" required minlength="2" maxlength="150"></label>
+            <label>URL nguồn<input id="ref-url" type="url" maxlength="500"></label>
+            <button type="button" class="button button-outline" id="ref-import">Đọc JSON từ URL</button>
+            <label>Ngày ghi nhận<input id="ref-date" type="date"></label>
+            <label>Chỉ số để đối chiếu<select id="ref-metric"></select></label>
+            <label>Giá trị<input id="ref-value" type="number" step="any" disabled></label>
+            <label>Ghi chú<textarea id="ref-note" maxlength="1500" rows="3"></textarea></label>
+            <button class="button button-primary" id="ref-save">Lưu vào thư viện</button>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="./index.html">Traffic Usage Lab</a>
+      <span>Nền tảng phân tích giao thông</span>
+    </div>
+  </footer>
+</body>
+</html>
