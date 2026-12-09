@@ -1,21 +1,24 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-traffic-page="camera">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Camera AI | Traffic Usage Lab</title>
+  <title>Camera AI | TRAFFIC USAGE LAB STUDIO</title>
   <script src="./shell.js"></script>
   <link rel="stylesheet" href="./style.css">
   
-  <script src="./common.js" defer></script><script src="./camera.js" defer></script>
-</head>
+  <script src="./common.js" defer></script><script src="./flow-counter.js" defer></script><script src="./camera.js?v=analytics1" defer></script>
+  <link rel="stylesheet" href="./traffic-extra.css">
+  <link rel="icon" href="./traffic-icon.webp" type="image/webp">
+  <script src="./traffic-nav.js?v=3.2" defer></script>
+<script src="./camera-extra.js?v=3.3" defer></script><link rel="stylesheet" href="./ultimate.css"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#10213a"><script src="./i18n-v31.js?v=3.3-brand1" defer></script><script src="./ultimate-shell.js?v=3.3-brand1" defer></script><link rel="stylesheet" href="./community.css?v=3.3"><script src="./community-shell.js?v=3.3" defer></script><link rel="stylesheet" href="./insights.css"><script src="./experience-plus.js" defer></script><script src="./insights-charts.js" defer></script><script src="./camera-insights.js" defer></script></head>
 <body>
   <a class="skip-link" href="#content">Đến nội dung</a>
   <header class="header">
     <div class="wrap header-inner">
-      <a class="brand" href="./index.html" aria-label="Traffic Usage Lab, trang chủ">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>Traffic Usage Lab</span>
+      <a class="brand" href="./index.html" aria-label="TRAFFIC USAGE LAB STUDIO, trang chủ">
+        <img class="traffic-icon" src="./traffic-icon.webp" alt="" width="42" height="42">
+        <span>TRAFFIC USAGE LAB STUDIO</span>
       </a>
       <nav aria-label="Điều hướng chính"><a href="./index.html">Tổng quan</a><a href="./map.html">Bản đồ</a><a href="./simulation.html">Mô phỏng &amp; VSL</a><a href="./forecast.html">Dự báo ML</a><a href="./camera.html" aria-current="page">Camera AI</a><a href="./assistant.html">Trợ lý</a><a href="./account.html">Tài khoản</a><a href="./library.html">Thư viện</a><a href="./admin.html" id="admin-nav" hidden>Quản trị</a></nav>
       <button type="button" class="button button-outline theme-toggle" id="theme-toggle" aria-pressed="false">Giao diện tối</button>
@@ -27,7 +30,7 @@
     <h1>Camera AI</h1>
     <p>Quan sát phương tiện, thời tiết, chướng ngại và số đèn tín hiệu nhìn thấy qua webcam.</p>
   </div>
-  <div class="split-tool">
+  <section class="panel traffic-extra"><h2>Định danh camera và chia sẻ</h2><p>Mỗi camera có mã TL riêng, chỉ chủ tài khoản được mở chức năng. QR không chứa mật khẩu/token. Không tự bật webcam.</p><div class="traffic-extra-grid"><label>Nhập mã camera<input id="camera-code-input" placeholder="TL-…"></label><button type="button" id="camera-code-open" class="button button-primary">Mở camera theo mã</button><label>Quét ảnh QR của camera<input id="camera-qr-file" type="file" accept="image/*"></label><button type="button" id="camera-qr-show" class="button button-outline">Hiện QR camera đang chọn</button></div><img id="camera-qr" class="qr-image" alt="QR mã định danh camera" hidden><p id="camera-id-status" role="status"></p><label><span><input type="checkbox" id="camera-share" disabled> Tự nguyện chia sẻ số liệu tổng hợp cho quản trị dự án</span></label><p id="camera-share-status" role="status"></p><a href="./traffic-control.html">Bảng tổng hợp quản trị</a></section><div class="split-tool">
     <section class="panel">
       <h2>Thiết lập phiên camera</h2>
       <form id="camera-form" class="stack-form">
@@ -43,7 +46,7 @@
           <label>Thời tiết<input type="text" id="model-weather" placeholder="https://teachablemachine.withgoogle.com/models/…/"></label>
           <label>Chướng ngại<input type="text" id="model-obstacles" placeholder="https://teachablemachine.withgoogle.com/models/…/"></label>
         </fieldset>
-        <label class="camera-toggle"><input type="checkbox" id="count-lights" checked> Đếm đèn giao thông trong khung hình</label>
+        <label class="camera-toggle"><input type="checkbox" id="estimate-flow"> Thử ước tính xe qua vạch giữa khung (2 chiều, ít nhất 60 giây)</label><p id="flow-output" role="status" class="muted">Chưa bật ước tính lưu lượng.</p><label class="camera-toggle"><input type="checkbox" id="count-lights" checked> Đếm đèn giao thông trong khung hình</label>
         <label class="camera-toggle"><input type="checkbox" id="measure-audio"> Đo mức âm thanh qua mic</label>
         <div class="actions compact-actions">
           <button type="submit" id="camera-start" class="button button-primary" disabled>Bật webcam</button>
@@ -94,7 +97,7 @@
   </main>
   <footer class="footer">
     <div class="wrap footer-inner">
-      <a class="brand" href="./index.html">Traffic Usage Lab</a>
+      <a class="brand" href="./index.html">TRAFFIC USAGE LAB STUDIO</a>
       <span>Nền tảng phân tích giao thông</span>
     </div>
   </footer>

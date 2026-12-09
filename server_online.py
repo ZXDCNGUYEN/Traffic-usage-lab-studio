@@ -2,7 +2,7 @@
 import os
 import re
 from pathlib import Path
-from http.server import ThreadingHTTPServer
+from web_capacity import BoundedHTTPServer, AUTH_SLOTS
 from urllib.parse import urlsplit
 import server as app
 from accounts import Accounts, AccountError
@@ -45,7 +45,16 @@ class OnlineHandler(app.Handler):
             # The original handler expects HTTP because it was designed for localhost.
             # Adapt only after checking the actual public HTTPS origin.
             self.headers.replace_header('Origin', 'http://' + self.headers['Host'])
-        super().do_POST()
+        if urlsplit(self.path).path in {'/api/account/login', '/api/account/register'}:
+            if not AUTH_SLOTS.acquire(blocking=False):
+                self.respond(503, {'error': 'Máy chủ đang xử lý đăng nhập khác. Thử lại sau.'}, {'Retry-After': '3'})
+                return
+            try:
+                super().do_POST()
+            finally:
+                AUTH_SLOTS.release()
+        else:
+            super().do_POST()
 
 
 def main():
@@ -62,12 +71,15 @@ def main():
     app.LAB = LabData(app.ACCOUNTS)
     app.ACCOUNTS.initialize()
     app.LAB.initialize()
+    app.v3.initialize(app.ACCOUNTS)
+    app.community.initialize(app.ACCOUNTS)
+    app.plus.initialize(app.ACCOUNTS)
     try:
         if provision_owner(app.ACCOUNTS):
             print("Owner administrator ready.", flush=True)
     except AccountError as error:
         raise SystemExit(str(error)) from None
-    with ThreadingHTTPServer(('0.0.0.0', int(os.environ.get('PORT', '10000'))), OnlineHandler) as httpd:
+    with BoundedHTTPServer(('0.0.0.0', int(os.environ.get('PORT', '10000'))), OnlineHandler) as httpd:
         httpd.public_host = host
         print(f'Traffic Usage Lab online: https://{host}', flush=True)
         httpd.serve_forever()

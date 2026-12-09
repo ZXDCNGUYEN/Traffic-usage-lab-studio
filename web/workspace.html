@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi" data-traffic-page="workspace">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workspace cá nhân | TRAFFIC USAGE LAB STUDIO</title>
+  <script src="./shell.js"></script>
+  <link rel="stylesheet" href="./style.css">
+  
+  <script src="./common.js" defer></script>
+  <link rel="stylesheet" href="./traffic-extra.css">
+  <link rel="icon" href="./traffic-icon.webp" type="image/webp">
+  <script src="./traffic-nav.js?v=3.2" defer></script>
+<link rel="stylesheet" href="./ultimate.css"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#10213a"><script src="./i18n-v31.js?v=3.3-brand1" defer></script><script src="./ultimate-shell.js?v=3.3-brand1" defer></script><link rel="stylesheet" href="./community.css?v=3.3"><script src="./community-shell.js?v=3.3" defer></script><script src="./twin-engine.js" defer></script><script src="./insights-engine.js" defer></script><script src="./insights-charts.js" defer></script><script src="./workspace.js" defer></script><link rel="stylesheet" href="./insights.css"><script src="./experience-plus.js" defer></script></head>
+<body>
+  <a class="skip-link" href="#content">Đến nội dung</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html" aria-label="TRAFFIC USAGE LAB STUDIO, trang chủ">
+        <img class="traffic-icon" src="./traffic-icon.webp" alt="" width="42" height="42">
+        <span>TRAFFIC USAGE LAB STUDIO</span>
+      </a>
+      <nav aria-label="Điều hướng chính"><a href="./index.html">Tổng quan</a><a href="./map.html">Bản đồ</a><a href="./simulation.html">Mô phỏng &amp; VSL</a><a href="./forecast.html">Dự báo ML</a><a href="./camera.html">Camera AI</a><a href="./assistant.html">Trợ lý</a><a href="./account.html">Tài khoản</a><a href="./library.html">Thư viện</a><a href="./admin.html" id="admin-nav" hidden>Quản trị</a></nav>
+      <button type="button" class="button button-outline theme-toggle" id="theme-toggle" aria-pressed="false">Giao diện tối</button>
+    </div>
+  </header>
+  <main id="content" class="wrap tool-page"><h1>Workspace cá nhân</h1><p>Lưu cấu hình nghiên cứu mô phỏng. Khách lưu trên thiết bị; tài khoản lưu riêng trên máy chủ.</p><section class="panel"><h2>Mô phỏng và tối ưu đèn (nghiên cứu)</h2><form id="workspace-form" class="traffic-extra-grid"><label>Tên dự án<input id="project-title" maxlength="100" required value="Kịch bản giao lộ"></label><label>Bắc–Nam (xe/giờ)<input id="project-demand" type="number" min="0" max="2400" value="950" required></label><label>Đông–Tây (xe/giờ)<input id="project-cross" type="number" min="0" max="2400" value="700" required></label><label>Chu kỳ (giây)<input id="project-cycle" type="number" min="30" max="150" value="80" required></label><label>Tỷ lệ xanh (%)<input id="project-green" type="number" min="10" max="90" value="50" required></label><label>Thời tiết giả lập<select id="project-weather"><option value="dry">Khô</option><option value="rain">Mưa</option><option value="heavy">Mưa lớn</option></select></label><button class="button button-primary">Mô phỏng</button><button type="button" id="project-optimize" class="button button-outline">So sánh 117 phương án</button><button type="button" id="project-save" class="button button-outline">Lưu dự án</button></form><p id="project-result" role="status"></p><div id="project-chart"></div><p id="project-weather-result"></p><p id="project-opt-result"></p><p>Chỉ mô phỏng 10 phút bằng mô hình hàng đợi. Không điều chỉnh đèn thật.</p></section><section class="panel"><h2>Dự án đã lưu</h2><p id="project-status" role="status"></p><div id="project-list"></div></section><section class="panel"><h2>Địa điểm yêu thích</h2><label>Địa điểm<select id="favorite-place"></select></label><button type="button" class="button button-outline" id="favorite-add">Đánh dấu</button><div id="favorite-list"></div><p>Danh sách lưu riêng trong trình duyệt, không chia sẻ vị trí.</p></section><section class="panel"><h2>Báo cáo cộng đồng</h2><p>Chỉ chia sẻ cấu hình mô phỏng giả lập dưới bí danh, không kèm tên dự án hay dữ liệu riêng. Bật chia sẻ ở cài đặt tài khoản trước.</p><div id="project-community"></div></section></main>  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="./index.html">TRAFFIC USAGE LAB STUDIO</a>
+      <span>Nền tảng phân tích giao thông</span>
+    </div>
+  </footer>
+</body>
+</html>

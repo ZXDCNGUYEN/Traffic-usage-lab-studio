@@ -18,6 +18,7 @@ let offline = false;
 let history = [];
 let activeSpeech = null;
 comparePlace.value = initialComparison;
+if(query.get("chart")==="1")question.value="Giải thích số liệu, số mẫu và chênh lệch trong thư viện của đoạn đã chọn; nêu giới hạn dữ liệu.";
 
 function comparisonPeriod() {
   const period = byId("compare-period");
@@ -48,17 +49,24 @@ Promise.all([getJson("./locations.json"),getJson("./api/status"),getJson("./api/
   offline = state.offline;
   fillLocations(assistantPlace,data.locations,"Câu hỏi chung");
   assistantPlace.disabled = false;
-  askButton.disabled = !account.user;
+  askButton.disabled = false;
   byId("assistant-login").hidden = Boolean(account.user);
-  assistantStatus.textContent = state.geminiConfigured
-    ? "Đã cấu hình Gemini · " + state.model
-    : "Đang dùng diễn giải cục bộ. Chạy py server.py --gemini-key để kết nối Gemini khi có Internet.";
+  const active = state.providers || (state.geminiConfigured ? ["Gemini"] : []);
+  assistantStatus.textContent = !account.user ? "Chế độ khách: tra cứu số liệu và lệnh điều hướng cục bộ, không gọi AI bên ngoài." : active.length
+    ? "AI: " + active.map(name => name === "GLM" ? "GLM · " + state.glmModel : "Gemini · " + state.model).join(" → ") + " · có diễn giải cục bộ khi bận."
+    : "Đang dùng diễn giải cục bộ. Có thể cấu hình GLM hoặc Gemini trên máy chủ.";
 }).catch(error => { assistantStatus.textContent = error.message; });
 
 assistantForm.addEventListener("submit", async event => {
   event.preventDefault();
   const text = question.value.trim();
-  if (!text || askButton.disabled) return;
+  if (!text) return;
+  // Only explicit, allow-listed local navigation. No action inferred from model output.
+  const cmd = text.toLocaleLowerCase('vi-VN').trim();
+  const routes = {'mở bản đồ':'map.html','mở bản đồ đà nẵng':'map.html?place=dn-rong','mở bản đồ hà nội':'map.html?place=hn-nhattan','mở thư viện':'statistics.html','mở thống kê':'analytics.html','mở workspace':'workspace.html','mở trợ giúp':'help.html','chạy thuật toán dijkstra':'route.html','chỉ đường':'route.html','tìm đường':'route.html','mở chỉ đường':'route.html','mở mô phỏng':'twin.html','tạo báo cáo giao thông':'ultimate.html'};
+  if (Object.hasOwn(routes,cmd)) {location.href='./'+routes[cmd];return;}
+  if (cmd==='đọc kết quả cho tôi'){const last=history.filter(t=>t.role==='model').at(-1);if(last&&'speechSynthesis'in window){const u=new SpeechSynthesisUtterance(last.text);u.lang='vi-VN';speechSynthesis.cancel();speechSynthesis.speak(u);}else assistantStatus.textContent='Chưa có câu trả lời hoặc thiết bị không hỗ trợ đọc.';return;}
+  if (askButton.disabled) return;
   askButton.disabled = true;
   question.value = "";
   message("user",text);
@@ -66,7 +74,7 @@ assistantForm.addEventListener("submit", async event => {
   try {
     const comparison = comparePlace.value.trim();
     const data = await sendJson("./api/assistant",{
-      question:text, location:assistantPlace.value, history, comparePlace:comparison,
+      question:text, location:assistantPlace.value, history:history.slice(-4).map(turn => ({role:turn.role,text:turn.text.slice(0,700)})), comparePlace:comparison,
       start:comparison === initialComparison ? compareStart : "",
       end:comparison === initialComparison ? compareEnd : ""
     });

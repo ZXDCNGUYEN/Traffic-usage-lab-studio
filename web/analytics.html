@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi" data-traffic-page="analytics">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thống kê & phân tích | TRAFFIC USAGE LAB STUDIO</title>
+  <script src="./shell.js"></script>
+  <link rel="stylesheet" href="./style.css">
+  
+  <script src="./common.js" defer></script>
+  <link rel="stylesheet" href="./traffic-extra.css">
+  <link rel="icon" href="./traffic-icon.webp" type="image/webp">
+  <script src="./traffic-nav.js?v=3.2" defer></script>
+<link rel="stylesheet" href="./ultimate.css"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#10213a"><script src="./i18n-v31.js?v=3.3-brand1" defer></script><script src="./ultimate-shell.js?v=3.3-brand1" defer></script><link rel="stylesheet" href="./community.css?v=3.3"><script src="./community-shell.js?v=3.3" defer></script><script src="./insights-engine.js" defer></script><script src="./insights-charts.js" defer></script><script src="./insights-ui.js" defer></script><link rel="stylesheet" href="./insights.css"><script src="./experience-plus.js" defer></script></head>
+<body>
+  <a class="skip-link" href="#content">Đến nội dung</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html" aria-label="TRAFFIC USAGE LAB STUDIO, trang chủ">
+        <img class="traffic-icon" src="./traffic-icon.webp" alt="" width="42" height="42">
+        <span>TRAFFIC USAGE LAB STUDIO</span>
+      </a>
+      <nav aria-label="Điều hướng chính"><a href="./index.html">Tổng quan</a><a href="./map.html">Bản đồ</a><a href="./simulation.html">Mô phỏng &amp; VSL</a><a href="./forecast.html">Dự báo ML</a><a href="./camera.html">Camera AI</a><a href="./assistant.html">Trợ lý</a><a href="./account.html">Tài khoản</a><a href="./library.html">Thư viện</a><a href="./admin.html" id="admin-nav" hidden>Quản trị</a></nav>
+      <button type="button" class="button button-outline theme-toggle" id="theme-toggle" aria-pressed="false">Giao diện tối</button>
+    </div>
+  </header>
+  <main id="content" class="wrap tool-page"><div class="tool-heading"><h1>Thống kê &amp; phân tích</h1></div><p>Biểu đồ từ thư viện, không trộn đơn vị. Chế độ mẫu dùng dữ liệu giả lập ghi rõ.</p><section class="panel insight-panel"><form id="insight-filter" class="traffic-extra-grid"><label>Thành phố<select id="insight-city"><option value="">Tất cả</option></select></label><label>Đoạn đường<select id="insight-place"><option value="">Tất cả</option></select></label><label>Từ ngày<input type="date" id="insight-from"></label><label>Đến ngày<input type="date" id="insight-to"></label><label>Chỉ số<select id="insight-metric"><option value="flow_vehicles_per_min">Lưu lượng (xe/phút)</option><option value="vehicle_count">Xe trong ảnh</option><option value="avg_speed_kmh">Tốc độ (km/h)</option><option value="queue_length_m">Hàng chờ (m)</option></select></label><label>Nguồn<select id="insight-source"><option value="all">Tất cả</option><option value="reference">Tham chiếu</option><option value="observed">Quan sát của bạn</option></select></label><label>Kiểu chuỗi<select id="insight-type"><option value="line">Đường</option><option value="bar">Cột</option><option value="area">Vùng</option></select></label><label>Hiển thị<select id="insight-pie"><option value="donut">Donut</option><option value="pie">Hình quạt tròn</option></select></label><button class="button button-primary">Tải số liệu</button><button type="button" class="button button-outline" id="insight-demo">Thử dữ liệu giả lập</button></form><p id="insight-status" role="status"></p><details><summary>Tùy chỉnh Dashboard</summary><div id="insight-prefs" class="insight-controls"></div></details></section><section class="panel insight-panel" data-widget="composition"><h2>Cơ cấu phương tiện</h2><p>Tổng lượt xuất hiện theo loại trong các khung đã lưu; không phải lượt xe duy nhất qua đường.</p><div id="insight-composition"></div></section><section class="panel insight-panel" data-widget="series"><h2>Chuỗi số liệu theo thời gian</h2><div id="insight-series"></div><div class="table-scroll"><table class="insight-table"><thead><tr><th>Thời điểm</th><th>Nguồn</th><th>Giá trị</th></tr></thead><tbody id="insight-table"></tbody></table></div></section><section class="panel insight-panel" data-widget="comparison"><h2>Đối chiếu và chất lượng</h2><div id="insight-compare" class="insight-kpis"></div><p id="insight-quality"></p><p>Chênh lệch trung bình không phải sai số đo nếu chưa ghép cặp theo làn, hướng, thời gian và phương pháp.</p><div id="insight-comparison-chart"></div><button class="button button-outline" id="insight-explain" type="button">Giải thích biểu đồ</button><p id="insight-explanation" role="status"></p><button class="button button-outline" id="insight-ask" type="button">Hỏi GLM về kết quả</button></section><section class="panel insight-panel" data-widget="prediction"><h2>Dự báo 15–60 phút</h2><p id="insight-predict"></p><div id="insight-pred-chart"></div><h3>Kiểm tra tốc độ thấp</h3><label>Ngưỡng nghiên cứu km/h<input type="number" id="insight-threshold" min="1" max="100" value="15"></label><button type="button" id="insight-congestion" class="button button-outline">Kiểm tra dữ liệu tốc độ</button><p id="insight-congestion-result"></p></section><section class="panel"><h2>Phân tích sai số cặp đo</h2><p>Chỉ nhập các cặp tham chiếu, quan sát đã kiểm chứng cùng đơn vị, làn, hướng và thời điểm. Mỗi dòng: tham chiếu,quan sát. Không gửi lên máy chủ.</p><label>Đơn vị của cặp đo<input id="pair-unit" value="xe/phút" maxlength="30"></label><label>Danh sách cặp<textarea id="pair-values" rows="4" placeholder="20,22&#10;30,27"></textarea></label><label><input type="checkbox" id="pair-confirm"> Tôi đã kiểm tra tính tương đương của các cặp.</label><button type="button" class="button button-outline" id="pair-run">Tính MAE / RMSE / Bias</button><p id="pair-result" role="status"></p></section><section class="panel"><h2>Báo cáo số liệu</h2><div class="insight-controls"><button type="button" id="insight-csv" class="button button-outline">Xuất CSV</button><button type="button" id="insight-print" class="button button-outline">In / lưu PDF</button><a href="./ultimate.html" class="button button-outline">Báo cáo Excel &amp; thời tiết</a></div></section></main>  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="./index.html">TRAFFIC USAGE LAB STUDIO</a>
+      <span>Nền tảng phân tích giao thông</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -8,8 +8,6 @@ import operator
 from pathlib import Path
 from threading import Lock
 
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import balanced_accuracy_score
 
 LOCAL_TZ = timezone(timedelta(hours=7))
 COMPARISONS = {">=": operator.ge, ">": operator.gt, "<=": operator.le, "<": operator.lt}
@@ -86,6 +84,8 @@ class ForecastService:
         test_x, test_y, baseline = zip(*test)
         if len(set(train_y)) < 2 or len(set(test_y)) < 2:
             raise ValueError("Tập học và tập đánh giá đều cần có hai trạng thái của mục tiêu.")
+        from sklearn.ensemble import RandomForestClassifier
+        from sklearn.metrics import balanced_accuracy_score
         model = RandomForestClassifier(n_estimators=80, min_samples_leaf=5, random_state=73)
         model.fit(train_x, train_y)
         self.metrics = {

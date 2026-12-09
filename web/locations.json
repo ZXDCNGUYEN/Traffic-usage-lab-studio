@@ -1,4 +1,191 @@
 {
-  "areas": [],
-  "locations": []
+  "areas": [
+    {
+      "id": "dn",
+      "name": "Đà Nẵng",
+      "description": "Danh mục khảo sát đề xuất; tọa độ minh họa gần đúng, không phải vị trí camera hay trạng thái trực tiếp.",
+      "bounds": [
+        [
+          15.969999999999999,
+          108.1
+        ],
+        [
+          16.15,
+          108.34
+        ]
+      ]
+    },
+    {
+      "id": "hcm",
+      "name": "TP. Hồ Chí Minh",
+      "description": "Danh mục khảo sát đề xuất; tọa độ minh họa gần đúng, không phải vị trí camera hay trạng thái trực tiếp.",
+      "bounds": [
+        [
+          10.7,
+          106.58999999999999
+        ],
+        [
+          10.879999999999999,
+          106.83
+        ]
+      ]
+    },
+    {
+      "id": "hn",
+      "name": "Hà Nội",
+      "description": "Danh mục khảo sát đề xuất; tọa độ minh họa gần đúng, không phải vị trí camera hay trạng thái trực tiếp.",
+      "bounds": [
+        [
+          20.96,
+          105.72
+        ],
+        [
+          21.14,
+          105.96000000000001
+        ]
+      ]
+    },
+    {
+      "id": "hp",
+      "name": "Hải Phòng",
+      "description": "Danh mục khảo sát đề xuất; tọa độ minh họa gần đúng, không phải vị trí camera hay trạng thái trực tiếp.",
+      "bounds": [
+        [
+          20.77,
+          106.63
+        ],
+        [
+          20.95,
+          106.87
+        ]
+      ]
+    },
+    {
+      "id": "ct",
+      "name": "Cần Thơ",
+      "description": "Danh mục khảo sát đề xuất; tọa độ minh họa gần đúng, không phải vị trí camera hay trạng thái trực tiếp.",
+      "bounds": [
+        [
+          9.95,
+          105.64999999999999
+        ],
+        [
+          10.129999999999999,
+          105.89
+        ]
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "dn-rong",
+      "area": "dn",
+      "name": "Cầu Rồng",
+      "kind": "Điểm tham chiếu",
+      "latitude": 16.061,
+      "longitude": 108.227,
+      "summary": "Vị trí đề xuất khảo sát; cần kiểm chứng tọa độ và phạm vi đo thực tế.",
+      "watch": "Lưu lượng qua vạch, số xe/khung; ghi rõ hướng và thời gian.",
+      "source": "https://moc.gov.vn/vn/tin-tuc/1184/98381/da-nang-giam-ap-luc-giao-thong-khu-vuc-trung-tam.aspx"
+    },
+    {
+      "id": "dn-songhan",
+      "area": "dn",
+      "name": "Cầu Sông Hàn",
+      "kind": "Điểm tham chiếu",
+      "latitude": 16.072,
+      "longitude": 108.226,
+      "summary": "Vị trí đề xuất khảo sát; cần kiểm chứng tọa độ và phạm vi đo thực tế.",
+      "watch": "Lưu lượng qua vạch, số xe/khung; ghi rõ hướng và thời gian.",
+      "source": ""
+    },
+    {
+      "id": "hcm-saigon",
+      "area": "hcm",
+      "name": "Cầu Sài Gòn",
+      "kind": "Điểm tham chiếu",
+      "latitude": 10.798,
+      "longitude": 106.725,
+      "summary": "Vị trí đề xuất khảo sát; cần kiểm chứng tọa độ và phạm vi đo thực tế.",
+      "watch": "Lưu lượng qua vạch, số xe/khung; ghi rõ hướng và thời gian.",
+      "source": ""
+    },
+    {
+      "id": "hcm-hangtanh",
+      "area": "hcm",
+      "name": "Nút Hàng Xanh",
+      "kind": "Điểm tham chiếu",
+      "latitude": 10.801,
+      "longitude": 106.711,
+      "summary": "Vị trí đề xuất khảo sát; cần kiểm chứng tọa độ và phạm vi đo thực tế.",
+      "watch": "Lưu lượng qua vạch, số xe/khung; ghi rõ hướng và thời gian.",
+      "source": ""
+    },
+    {
+      "id": "hn-nhattan",
+      "area": "hn",
+      "name": "Cầu Nhật Tân",
+      "kind": "Điểm tham chiếu",
+      "latitude": 21.093,
+      "longitude": 105.827,
+      "summary": "Vị trí đề xuất khảo sát; cần kiểm chứng tọa độ và phạm vi đo thực tế.",
+      "watch": "Lưu lượng qua vạch, số xe/khung; ghi rõ hướng và thời gian.",
+      "source": "https://www.vietnamplus.vn/ha-noi-xuyen-dem-cam-duong-kiem-dinh-tai-trong-tren-cau-nhat-tan-post846442.vnp"
+    },
+    {
+      "id": "hn-thanglong",
+      "area": "hn",
+      "name": "Cầu Thăng Long",
+      "kind": "Điểm tham chiếu",
+      "latitude": 21.094,
+      "longitude": 105.775,
+      "summary": "Vị trí đề xuất khảo sát; cần kiểm chứng tọa độ và phạm vi đo thực tế.",
+      "watch": "Lưu lượng qua vạch, số xe/khung; ghi rõ hướng và thời gian.",
+      "source": ""
+    },
+    {
+      "id": "hp-bachdang",
+      "area": "hp",
+      "name": "Cầu Bạch Đằng",
+      "kind": "Điểm tham chiếu",
+      "latitude": 20.879,
+      "longitude": 106.813,
+      "summary": "Vị trí đề xuất khảo sát; cần kiểm chứng tọa độ và phạm vi đo thực tế.",
+      "watch": "Lưu lượng qua vạch, số xe/khung; ghi rõ hướng và thời gian.",
+      "source": "https://haiphong.gov.vn/Diem-bao/Diem-bao-hang--ngay-ve-Hai-Phong-ngay-17102018-16018"
+    },
+    {
+      "id": "hp-rao",
+      "area": "hp",
+      "name": "Cầu Rào",
+      "kind": "Điểm tham chiếu",
+      "latitude": 20.823,
+      "longitude": 106.708,
+      "summary": "Vị trí đề xuất khảo sát; cần kiểm chứng tọa độ và phạm vi đo thực tế.",
+      "watch": "Lưu lượng qua vạch, số xe/khung; ghi rõ hướng và thời gian.",
+      "source": ""
+    },
+    {
+      "id": "ct-vvk",
+      "area": "ct",
+      "name": "Võ Văn Kiệt – Vành Đai Phi Trường nhánh B",
+      "kind": "Điểm tham chiếu",
+      "latitude": 10.075,
+      "longitude": 105.721,
+      "summary": "Vị trí đề xuất khảo sát; cần kiểm chứng tọa độ và phạm vi đo thực tế.",
+      "watch": "Lưu lượng qua vạch, số xe/khung; ghi rõ hướng và thời gian.",
+      "source": "https://baocantho.com.vn/khan-truong-hoan-chinh-phuong-an-to-chuc-giao-thong-tai-cac-nut-giao-duong-vo-van-kiet-a92132.html"
+    },
+    {
+      "id": "ct-mauthan",
+      "area": "ct",
+      "name": "Nút Mậu Thân – 3 Tháng 2 – Trần Hưng Đạo",
+      "kind": "Điểm tham chiếu",
+      "latitude": 10.034,
+      "longitude": 105.775,
+      "summary": "Vị trí đề xuất khảo sát; cần kiểm chứng tọa độ và phạm vi đo thực tế.",
+      "watch": "Lưu lượng qua vạch, số xe/khung; ghi rõ hướng và thời gian.",
+      "source": "https://baoxaydung.vn/xay-2-cau-vuot-gan-600-ty-dong-thong-diem-un-tac-o-can-tho-192260624095541035.htm"
+    }
+  ]
 }

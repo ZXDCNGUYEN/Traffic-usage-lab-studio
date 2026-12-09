@@ -104,6 +104,7 @@ async function showAccount(user) {
   authPanel.hidden = Boolean(user);
   signedIn.hidden = !user;
   accountStatus.textContent = "";
+  window.dispatchEvent(new Event("traffic-account-change"));
   if (user) {
     removeWidget();
     showFacts(byId("profile"), [["Họ và tên", user.fullName], ["Email", user.email], ["Quyền", user.isAdmin ? "Quản trị viên" : "Người dùng"]]);

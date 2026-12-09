@@ -47,7 +47,7 @@ def measurement(metric, value):
     _, _, minimum, maximum = METRICS[metric]
     if type(value) not in {int, float} or not minimum <= value <= maximum or not math.isfinite(value):
         raise AccountError("Giá trị quan sát nằm ngoài phạm vi của chỉ số.")
-    if metric in {"vehicle_count", "traffic_light_count"} and value != int(value):
+    if (metric in {"vehicle_count", "traffic_light_count"} or metric.startswith("frame_")) and value != int(value):
         raise AccountError("Số đếm cần là số nguyên.")
     return float(value)
 

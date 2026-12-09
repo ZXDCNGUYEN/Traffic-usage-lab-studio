@@ -1,0 +1,3 @@
+const assert=require('node:assert/strict'),{run}=require('../web/twin-engine.js');
+for(const weather of ['dry','rain','heavy'])for(const demand of [0,350,950,2400]){const r=run({weather,demand,cross:demand,cycle:80,green:50});assert.ok(Math.abs(r.arrived-r.served-r.remaining)<1e-7);assert.ok(r.remaining>=0);assert.ok(r.frames.every(f=>f.north>=0&&f.east>=0));}
+assert.equal(run({demand:0,cross:0}).delay,0);assert.ok(run({weather:'heavy'}).served<=run({weather:'dry'}).served);assert.deepEqual(run(),run());console.log('Digital Twin: 12 conservation scenarios + zero demand, weather and repeatability OK');

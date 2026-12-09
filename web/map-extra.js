@@ -1,0 +1,2 @@
+'use strict';
+getJson('./locations.json').then(data=>{const target=byId('city-buttons');for(const region of data.areas){const button=document.createElement('button');button.type='button';button.className='button button-outline';button.textContent=region.name;button.addEventListener('click',()=>{const select=byId('area');if(select.disabled)return;select.value=region.id;select.dispatchEvent(new Event('change'));byId('locations-title').scrollIntoView({block:'start',behavior:'smooth'});});target.append(button);}}).catch(()=>{});

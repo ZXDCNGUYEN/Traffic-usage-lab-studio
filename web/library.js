@@ -159,11 +159,10 @@ refForm.addEventListener("submit", async event => {
 getJson("./api/account").then(data => {
   if (!data.user) {
     byId("library-login").hidden = false;
-    libraryStatus.textContent = "";
-    return;
+    libraryStatus.textContent = "Chế độ khách: chỉ xem dữ liệu tham chiếu công khai.";
   }
   byId("library-content").hidden = false;
-  byId("reference-panel").hidden = !data.user.isAdmin;
+  byId("reference-panel").hidden = !data.user?.isAdmin;
   byId("ref-place").value = place.value;
   return loadLibrary();
 }).catch(error => { libraryStatus.textContent = error.message; });

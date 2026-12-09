@@ -15,6 +15,15 @@ from accounts import Accounts, AccountError, clean_name, cookie_token, credentia
 from forecast import ForecastService
 from lab_data import LabData, VISITOR_COOKIE, identifier
 from turnstile import ChallengeError, Turnstile
+import traffic_extensions as ext
+import ai_runtime as ai
+import ultimate as v3
+import route_service
+import community
+import analytics_plus as plus
+import time
+import sys
+from web_capacity import BoundedHTTPServer
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
@@ -47,12 +56,7 @@ class ApiError(Exception):
         self.status = status
 
 
-def ask_gemini(question, location, history=(), comparison=None):
-    key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not key:
-        raise ApiError(503, "Chưa đặt GEMINI_API_KEY trong terminal chạy server.py.")
-    if not re.fullmatch(r"[a-zA-Z0-9_-]+", MODEL):
-        raise ApiError(503, "Tên GEMINI_MODEL không hợp lệ.")
+def assistant_context(location, comparison):
     context = {}
     if location:
         context = {key: location.get(key) for key in ("name", "summary", "watch", "environment", "source")}
@@ -67,6 +71,16 @@ def ask_gemini(question, location, history=(), comparison=None):
             }
     if comparison:
         context["comparison"] = comparison
+    return context
+
+
+def ask_gemini(question, location, history=(), comparison=None):
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        raise ApiError(503, "Chưa đặt GEMINI_API_KEY trong terminal chạy server.py.")
+    if not re.fullmatch(r"[a-zA-Z0-9_-]+", MODEL):
+        raise ApiError(503, "Tên GEMINI_MODEL không hợp lệ.")
+    context = assistant_context(location, comparison)
     payload = {
         "systemInstruction": {"parts": [{"text": SYSTEM_INSTRUCTION}]},
         "contents": [*history, {"role": "user", "parts": [{"text": json.dumps(
@@ -95,6 +109,8 @@ def ask_gemini(question, location, history=(), comparison=None):
         raise ApiError(502, "Máy chủ chưa nhận được phản hồi hợp lệ từ Gemini.") from None
 
     candidates = generated.get("candidates") or []
+    if generated.get("promptFeedback", {}).get("blockReason") or (candidates and candidates[0].get("finishReason") in {"SAFETY", "BLOCKLIST", "PROHIBITED_CONTENT", "RECITATION", "SPII"}):
+        raise ai.ProviderDeclined("Gemini không thể trả lời nội dung này.")
     parts = candidates[0].get("content", {}).get("parts", []) if candidates else []
     answer = "\n".join(part["text"] for part in parts if part.get("text") and not part.get("thought"))
     if not answer:
@@ -130,6 +146,15 @@ class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(WEB), **kwargs)
 
+    def handle_one_request(self):
+        self._request_start = time.monotonic()
+        super().handle_one_request()
+
+    def log_request(self, code="-", size="-"):
+        try: plus.record(self.command, int(code), time.monotonic()-self._request_start)
+        except (ValueError, AttributeError, TypeError): pass
+        super().log_request(code, size)
+
     def valid_host(self):
         return self.headers.get("Host") in {
             f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}"
@@ -154,6 +179,8 @@ class Handler(SimpleHTTPRequestHandler):
         return identifier(token) if token else None
 
     def end_headers(self):
+        if not urlsplit(self.path).path.startswith("/api/") and (urlsplit(self.path).path == "/" or urlsplit(self.path).path.endswith(".html")):
+            self.send_header("Cache-Control", "no-cache")
         if getattr(self, "new_visitor_token", None):
             self.send_header("Set-Cookie", f"{VISITOR_COOKIE}={self.new_visitor_token}; Path=/; Max-Age=2592000; HttpOnly; SameSite=Strict")
         super().end_headers()
@@ -237,7 +264,7 @@ class Handler(SimpleHTTPRequestHandler):
     def do_HEAD(self):
         if not self.prepare_request():
             return
-        if Path(self.translate_path(self.path)) == WEB / "admin.html" and (
+        if Path(self.translate_path(self.path)) in {WEB / "admin.html", WEB / "traffic-control.html", WEB / "system-admin.html"} and (
             self.user_id is None or not LAB.is_admin(self.user_id)
         ):
             self.send_error(403)
@@ -248,12 +275,35 @@ class Handler(SimpleHTTPRequestHandler):
         if not self.prepare_request():
             return
         url = urlsplit(self.path)
+        if url.path == '/api/routes/config':
+            config = route_service.config(hasattr(self.server, 'public_host'))
+            if OFFLINE: config['enabled'] = False
+            self.respond(200, config)
+            return
+        if url.path.startswith('/api/plus/'):
+            try: self.respond(200, plus.get(self, sys.modules[__name__], url.path, url.query))
+            except (ApiError, AccountError) as error: self.respond(getattr(error,'status',400), {'error':str(error)})
+            except Exception:
+                self.respond(500, {'error':'Không thể đọc dữ liệu. Kiểm tra trạng thái máy chủ.'})
+            return
+        if url.path.startswith('/api/community/'):
+            try: self.respond(200, community.get(self, sys.modules[__name__], url.path))
+            except (ApiError, AccountError) as error: self.respond(getattr(error,'status',400), {'error':str(error)})
+            return
+        if url.path.startswith('/api/v3/'):
+            try:
+                result = v3.get(self, sys.modules[__name__], url.path, url.query)
+                if result is None: raise ApiError(404, 'Không tìm thấy API.')
+                self.respond(200,result)
+            except (ApiError, AccountError) as error:
+                self.respond(getattr(error,'status',400), {'error':str(error)})
+            return
         if not url.path.startswith("/api/"):
             try:
                 page = Path(self.translate_path(self.path))
-                if page == WEB / "admin.html":
+                if page in {WEB / "admin.html", WEB / "traffic-control.html", WEB / "system-admin.html"}:
                     self.admin()
-                if url.path == "/" or (page.parent == WEB and page.suffix == ".html" and page.is_file()):
+                if self.headers.get("X-Traffic-Demo-Precache") != "1" and (url.path == "/" or (page.parent == WEB and page.suffix == ".html" and page.is_file())):
                     if not self.visitor_id:
                         self.new_visitor_token = secrets.token_urlsafe(32)
                         self.visitor_id = identifier(self.new_visitor_token)
@@ -262,6 +312,24 @@ class Handler(SimpleHTTPRequestHandler):
                 self.respond(error.status, {"error": str(error)})
                 return
             super().do_GET()
+            return
+        if url.path in {"/api/traffic/statistics", "/api/traffic/qr", "/api/traffic/share", "/api/traffic/overview"}:
+            try:
+                filters = parse_qs(url.query)
+                if url.path == "/api/traffic/statistics":
+                    result = ext.statistics(LAB, self.user_id, *(filters.get(k,[""])[0] for k in ("location","start","end")))
+                elif url.path == "/api/traffic/qr":
+                    result = ext.qr_data(ACCOUNTS,self.user()["id"],filters.get("code",[""])[0])
+                elif url.path == "/api/traffic/share":
+                    result = ext.share_status(ACCOUNTS,self.user()["id"])
+                else:
+                    self.admin()
+                    result = ext.overview(ACCOUNTS)
+                self.respond(200,result)
+            except ApiError as error:
+                self.respond(error.status,{"error":str(error)})
+            except AccountError as error:
+                self.respond(400,{"error":str(error)})
             return
         if url.path == "/api/account":
             public_user = self.public_user(self.signed_user) if self.signed_user else None
@@ -272,13 +340,12 @@ class Handler(SimpleHTTPRequestHandler):
             return
         if url.path in {"/api/admin/visitors", "/api/library"}:
             try:
-                user = self.user()
                 if url.path == "/api/admin/visitors":
                     self.admin()
                     self.respond(200, LAB.visitors())
                 else:
                     filters = parse_qs(url.query)
-                    self.respond(200, LAB.view(user["id"], *(filters.get(key, [""])[0]
+                    self.respond(200, LAB.view(self.user_id, *(filters.get(key, [""])[0]
                                   for key in ("location", "start", "end"))))
             except ApiError as error:
                 self.respond(error.status, {"error": str(error)})
@@ -294,7 +361,9 @@ class Handler(SimpleHTTPRequestHandler):
             return
         if url.path == "/api/status":
             self.respond(200, {"geminiConfigured": not OFFLINE and bool(os.environ.get("GEMINI_API_KEY", "").strip()),
-                               "offline": OFFLINE, "model": MODEL})
+                               "offline": OFFLINE, "model": MODEL,
+                               "glmConfigured": not OFFLINE and bool(ai.glm_key()),
+                               "glmModel": ai.glm_model(), "providers": [] if OFFLINE else ai.providers()})
             return
         if url.path not in {"/api/observations", "/api/forecast"}:
             self.respond(404, {"error": "Không tìm thấy API."})
@@ -322,7 +391,31 @@ class Handler(SimpleHTTPRequestHandler):
             self.respond(403, {"error": "Gửi yêu cầu từ trang Traffic Usage Lab đang mở."})
             return
         try:
+            if v3.maintenance(ACCOUNTS) and not LAB.is_admin(self.user_id) and path not in {'/api/account/login','/api/account/logout'}:
+                self.respond(503, {'error':'Hệ thống đang bảo trì. Vui lòng thử lại sau.'}, {'Retry-After':'60'})
+                return
             payload = self.json_body()
+            if path in {"/api/routes/plan", "/api/routes/search"}:
+                if OFFLINE: raise ApiError(503, "Định tuyến cần kết nối Internet.")
+                try:
+                    fn = route_service.route if path.endswith("/plan") else route_service.search
+                    self.respond(200, fn(payload, hasattr(self.server, "public_host")))
+                except route_service.RouteError as error:
+                    self.respond(error.status, {"error": str(error)})
+                return
+            if path.startswith('/api/plus/'):
+                try:self.respond(200, plus.post(self,sys.modules[__name__],path,payload))
+                except (ApiError,AccountError):raise
+                except Exception:self.respond(500,{'error':'Không thể lưu dự án. Kiểm tra trạng thái máy chủ.'})
+                return
+            if path.startswith('/api/community/'):
+                self.respond(200,community.post(self,sys.modules[__name__],path,payload))
+                return
+            if path.startswith('/api/v3/'):
+                result=v3.post(self,sys.modules[__name__],path,payload)
+                if result is None: raise ApiError(404,'Không tìm thấy API.')
+                self.respond(200,result)
+                return
             if path == "/api/cameras" or path.startswith("/api/account/"):
                 self.account_request(path, payload)
                 return
@@ -330,6 +423,10 @@ class Handler(SimpleHTTPRequestHandler):
                 self.admin()
                 LAB.moderate(payload.get("kind"), payload.get("target"), payload.get("blocked"), self.visitor_id)
                 self.respond(200, {"updated": True})
+                return
+            if path == "/api/traffic/share":
+                user = self.user()
+                self.respond(200, ext.share(ACCOUNTS,user["id"],payload.get("code"),payload.get("enabled")))
                 return
             if path == "/api/reviews":
                 user = self.user()
@@ -361,7 +458,7 @@ class Handler(SimpleHTTPRequestHandler):
                 return
             if path != "/api/assistant":
                 raise ApiError(404, "Không tìm thấy API.")
-            user = self.user()
+            user = self.signed_user
             question = payload.get("question", "")
             location_id = payload.get("location", "")
             comparison_place = payload.get("comparePlace", "")
@@ -380,23 +477,45 @@ class Handler(SimpleHTTPRequestHandler):
                 if not isinstance(turn, dict) or turn.get("role") != expected or not isinstance(turn.get("text"), str):
                     raise ApiError(400, "Lượt hội thoại không hợp lệ.")
                 history.append({"role": expected, "parts": [{"text": turn["text"][:700]}]})
+            if not comparison_place.strip() and location_id:
+                comparison_place = location_id
+            if not comparison_place.strip():
+                matches = [p["id"] for p in LOCATIONS.values() if p["name"].casefold() in question.casefold() or p["id"] in question.casefold()]
+                if len(matches) == 1:
+                    comparison_place = matches[0]
+            if comparison_place.strip() and any(word in question.casefold() for word in ("số liệu", "lưu lượng", "chênh lệch", "đối chiếu", "so sánh")):
+                report = ext.published_answer(LAB,self.user_id,comparison_place,start,end)
+                if report:
+                    self.respond(200,{"answer":report,"model":"Thư viện · tính toán xác định","location":comparison_place,"usedComparison":True})
+                    return
             comparison = None
             if comparison_place.strip():
-                library = LAB.view(user["id"],comparison_place,start,end)
+                library = LAB.view(self.user_id,comparison_place,start,end)
                 sources = [{"title": row["title"], "url": row["url"], "note": row["note"][:400]}
                            for row in library["entries"] if row["kind"] in {"background", "internet"}][:5]
                 comparison = {"location":comparison_place,"start":start,"end":end,
                               "averages":library["averages"],"references":sources}
-            if OFFLINE or not os.environ.get("GEMINI_API_KEY", "").strip():
-                result = local_assistant(comparison)
-            else:
+            location = LOCATIONS.get(location_id)
+            def local_reply():
+                if user is None and not comparison:
+                    return {"answer":"Chế độ khách: hãy chọn vị trí và hỏi số liệu, hoặc thử lệnh Mở bản đồ, Tìm đường, Mở mô phỏng. Đăng nhập để dùng GLM.","model":"Demo cục bộ","location":"","usedComparison":False}
+                return local_assistant(comparison)
+            def glm_reply():
+                context = assistant_context(location, comparison)
+                answer = ai.ask_glm(SYSTEM_INSTRUCTION, question, context, history)
+                return {"answer": answer, "model": ai.glm_model(), "source": context.get("source") or "",
+                        "location": location["name"] if location else (comparison or {}).get("location", ""),
+                        "usedComparison": bool(comparison)}
+            def gemini_reply():
                 try:
-                    result = ask_gemini(question, LOCATIONS.get(location_id), history, comparison)
+                    return ask_gemini(question, location, history, comparison)
                 except ApiError as error:
                     if error.status != 502:
                         raise
-                    result = local_assistant(comparison)
-                    result["notice"] = str(error)
+                    raise ai.ProviderUnavailable(str(error), 120 if "giới hạn" in str(error) else 60) from None
+            callbacks = {"GLM": glm_reply, "Gemini": gemini_reply}
+            available = [] if OFFLINE or user is None else ai.providers()
+            result = ai.route(user["id"], [(name, callbacks[name]) for name in available], local_reply) if available else local_reply()
             self.respond(200, result)
         except (ApiError, ChallengeError) as error:
             self.respond(error.status, {"error": str(error)})
@@ -410,15 +529,23 @@ def main():
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--offline", action="store_true", help="Chế độ local không gọi Turnstile hoặc Gemini")
     parser.add_argument("--gemini-key", action="store_true", help="Nhập Gemini API key ẩn trong terminal")
+    parser.add_argument("--glm-key", action="store_true", help="Nhập GLM API key ẩn trong terminal")
     args = parser.parse_args()
     OFFLINE = args.offline
     if args.gemini_key and not OFFLINE:
         key = getpass("Dan Gemini API key: ").strip()
         if key:
             os.environ["GEMINI_API_KEY"] = key
+    if args.glm_key and not OFFLINE:
+        key = getpass("Dan GLM API key: ").strip()
+        if key:
+            os.environ["GLM_API_KEY"] = key
     ACCOUNTS.initialize()
     LAB.initialize()
-    with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
+    v3.initialize(ACCOUNTS)
+    community.initialize(ACCOUNTS)
+    plus.initialize(ACCOUNTS)
+    with BoundedHTTPServer(("127.0.0.1", args.port), Handler) as server:
         print(f"Traffic Usage Lab: http://127.0.0.1:{server.server_port}", flush=True)
         try:
             server.serve_forever()

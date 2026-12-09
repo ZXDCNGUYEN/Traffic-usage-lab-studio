@@ -1,6 +1,7 @@
 """Local account, session and camera ownership storage."""
 from contextlib import closing, contextmanager
 import hashlib
+import os
 import hmac
 from http.cookies import CookieError, SimpleCookie
 import re
@@ -69,16 +70,25 @@ def credentials(payload):
 class Accounts:
     def __init__(self, path):
         self.path = path
+        self.dsn = os.environ.get("TRAFFIC_DATABASE_URL", "").strip()
+        self.backend = "postgresql" if self.dsn else "sqlite"
 
     @contextmanager
     def database(self):
-        with closing(sqlite3.connect(self.path)) as connection, connection:
+        if self.dsn:
+            from postgres_store import database
+            with database(self.dsn) as connection:
+                yield connection
+            return
+        with closing(sqlite3.connect(self.path, timeout=10)) as connection, connection:
             connection.row_factory = sqlite3.Row
             connection.execute("PRAGMA foreign_keys = ON")
+            connection.execute("PRAGMA busy_timeout = 10000")
             yield connection
 
     def initialize(self):
         with self.database() as db:
+            db.execute("PRAGMA journal_mode = WAL")
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS users (
                     id INTEGER PRIMARY KEY,

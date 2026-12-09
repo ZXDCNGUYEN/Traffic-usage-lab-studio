@@ -36,6 +36,7 @@ const classLabels = new Map([
 let session = null;
 let loadingLibraries = null;
 let ownedCameras = [];
+const DEMO_CAMERA = "LOCAL-DEMO";
 
 function addScript(url) {
   return new Promise((resolve, reject) => {
@@ -81,27 +82,28 @@ function syncPlace() {
 
 function syncCamera() {
   const selected = ownedCameras.find(camera => camera.code === cameraRecord.value);
-  byId("camera-owner").textContent = selected ? "Chủ sở hữu: " + selected.ownerName : "";
-  deviceButton.disabled = !selected || Boolean(session);
+  byId("camera-owner").textContent = selected ? "Mã camera: " + selected.code + " · Chủ sở hữu: " + selected.ownerName : "";
+  deviceButton.disabled = !selected || selected.code === DEMO_CAMERA || Boolean(session);
   startCamera.disabled = Boolean(session) || !selected;
 }
 
+function enableDemoCamera(){
+  ownedCameras = [{code:DEMO_CAMERA,title:"Camera thử nghiệm",ownerName:"Chỉ trên thiết bị này"}];
+  cameraRecord.replaceChildren(new Option("Camera thử nghiệm · không lưu", DEMO_CAMERA));
+  cameraRecord.disabled = false;
+  cameraStatus.textContent = "Chế độ thử: chỉ phân tích tại trình duyệt, không lưu lên máy chủ. Đăng nhập và tạo mã để lưu số đo.";
+}
 async function loadOwnedCameras() {
   try {
     const { cameras } = await getJson("./api/cameras");
     ownedCameras = cameras;
-    if (!cameras.length) {
-      cameraRecord.replaceChildren(new Option("Chưa có camera", ""));
-      cameraStatus.textContent = "Tạo một mã camera trong trang Tài khoản để bắt đầu.";
-      return;
-    }
+    if (!cameras.length) { enableDemoCamera(); return; }
     cameraRecord.replaceChildren(...cameras.map(camera => new Option(camera.title + " · " + camera.code, camera.code)));
     const requested = new URLSearchParams(location.search).get("camera");
     if (cameras.some(camera => camera.code === requested)) cameraRecord.value = requested;
     cameraRecord.disabled = false;
   } catch (error) {
-    cameraRecord.replaceChildren(new Option("Chưa đăng nhập hoặc chưa kết nối", ""));
-    cameraStatus.textContent = error.message;
+    enableDemoCamera();
   } finally {
     syncCamera();
   }
@@ -116,7 +118,7 @@ function disposeModels(current) {
 
 function setCameraInputs(disabled) {
   cameraRecord.disabled = disabled || ownedCameras.length === 0;
-  cameraPlace.disabled = newPlace.disabled = countLights.disabled = measureAudio.disabled = disabled;
+  cameraPlace.disabled = newPlace.disabled = countLights.disabled = measureAudio.disabled = byId("estimate-flow").disabled = disabled;
   Object.values(modelFields).forEach(field => { field.disabled = disabled; });
 }
 
@@ -143,6 +145,7 @@ function stopSession(message) {
     showRows("camera-weather", [], "Webcam đang tắt");
     showRows("camera-obstacles", [], "Webcam đang tắt");
     lightsOutput.textContent = "—";
+    byId("flow-output").textContent = "Đã dừng phiên ước tính lưu lượng.";
   }
   cameraStatus.textContent = message;
 }
@@ -240,7 +243,16 @@ async function analyze(current) {
     showRows("camera-vehicles", counts, current.detector ? "Chưa phát hiện phương tiện" : "Bộ nhận diện đang tắt");
     lightsOutput.textContent = current.detector && current.countLights ? String(lights.length) : "—";
     latestReadings = [];
-    if (current.detector) latestReadings.push({metric:"vehicle_count",value:vehicles.length});
+    if (current.detector) {
+      latestReadings.push({metric:"vehicle_count",value:vehicles.length});
+      for(const kind of ['car','motorcycle','bus','truck','bicycle']) latestReadings.push({metric:'frame_'+kind,value:vehicles.filter(v=>v.class===kind).length});
+      window.dispatchEvent(new CustomEvent('traffic-frame-summary',{detail:{classes:Object.fromEntries(['car','motorcycle','bus','truck','bicycle'].map(k=>[k,vehicles.filter(v=>v.class===k).length])),total:vehicles.length}}));
+    }
+    if (current.detector && current.flow) {
+      const f = current.flow.update(vehicles, observation.width, observation.height, performance.now());
+      byId("flow-output").textContent = `Ước tính: ${f.total} lượt qua vạch · ${Math.floor(f.seconds)} giây · ${f.rate===null?"cần đủ 60 giây":numeric.format(f.rate)+" xe/phút"}. Không dùng để xử phạt.`;
+      if (f.rate!==null && f.rate<=10000) latestReadings.push({metric:"flow_vehicles_per_min",value:f.rate});
+    }
     if (current.detector && current.countLights) latestReadings.push({metric:"traffic_light_count",value:lights.length});
     if (current.analyser) {
       current.analyser.getFloatTimeDomainData(current.sound);
@@ -248,8 +260,9 @@ async function analyze(current) {
       cameraAudio.textContent = numeric.format(level);
       latestReadings.push({metric:"audio_rms",value:Math.round(level * 100000)/100000});
     }
-    saveReadings.disabled = savingReadings || latestReadings.length === 0;
+    saveReadings.disabled = current.code === DEMO_CAMERA || savingReadings || latestReadings.length === 0;
     paintPreview(lights);
+    if(current.flow){const ctx=preview.getContext("2d");ctx.save();ctx.strokeStyle="#f59e0b";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(preview.width/2,0);ctx.lineTo(preview.width/2,preview.height);ctx.stroke();ctx.restore();}
     for (const kind of ["weather", "obstacles"]) {
       const model = current.models[kind];
       if (!model) {
@@ -332,6 +345,7 @@ cameraForm.addEventListener("submit", async event => {
   const current = {
     stream: null, detector: null, models: {}, countLights: countLights.checked,
     code: cameraCode, place: cameraPlace.value || name, notice: "",
+    flow: byId("estimate-flow").checked ? new FlowCounter() : null,
     timer: null, predicting: false
   };
   session = current;
@@ -354,9 +368,11 @@ cameraForm.addEventListener("submit", async event => {
   byId("camera-preview-title").textContent = "Khung hình · " + name;
   cameraStatus.textContent = "Đang kiểm tra quyền camera và tải model…";
   try {
-    const { cameras } = await getJson("./api/cameras");
-    if (session !== current) return;
-    if (!cameras.some(camera => camera.code === cameraCode)) throw new Error("Camera chưa thuộc tài khoản đang đăng nhập.");
+    if (cameraCode !== DEMO_CAMERA) {
+      const { cameras } = await getJson("./api/cameras");
+      if (session !== current) return;
+      if (!cameras.some(camera => camera.code === cameraCode)) throw new Error("Camera chưa thuộc tài khoản đang đăng nhập.");
+    }
     const state = await getJson("./api/status");
     if (session !== current) return;
     offline = state.offline || navigator.onLine === false;
@@ -397,7 +413,7 @@ cameraForm.addEventListener("submit", async event => {
   }
 });
 saveReadings.addEventListener("click", async () => {
-  if (!session || !latestReadings.length || savingReadings) return;
+  if (!session || session.code === DEMO_CAMERA || !latestReadings.length || savingReadings) return;
   savingReadings = true;
   const current = session;
   saveReadings.disabled = true;
@@ -410,11 +426,11 @@ saveReadings.addEventListener("click", async () => {
     cameraSaved.textContent = error.message;
   } finally {
     savingReadings = false;
-    saveReadings.disabled = !session || !latestReadings.length;
+    saveReadings.disabled = !session || session.code === DEMO_CAMERA || !latestReadings.length;
   }
 });
 deviceButton.addEventListener("click", async () => {
-  if (!cameraRecord.value || !confirm("Tạo token IoT mới sẽ hủy token cũ của camera này. Tiếp tục?")) return;
+  if (!cameraRecord.value || cameraRecord.value === DEMO_CAMERA || !confirm("Tạo token IoT mới sẽ hủy token cũ của camera này. Tiếp tục?")) return;
   deviceButton.disabled = true;
   const output = byId("device-token-output");
   output.hidden = true;

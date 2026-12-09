@@ -1,21 +1,24 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-traffic-page="account">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tài khoản | Traffic Usage Lab</title>
+  <title>Tài khoản | TRAFFIC USAGE LAB STUDIO</title>
   <script src="./shell.js"></script>
   <link rel="stylesheet" href="./style.css">
   
-  <script src="./common.js" defer></script><script src="./account.js" defer></script>
-</head>
+  <script src="./common.js" defer></script><script src="./account.js?v=3.3" defer></script>
+  <link rel="stylesheet" href="./traffic-extra.css">
+  <link rel="icon" href="./traffic-icon.webp" type="image/webp">
+  <script src="./traffic-nav.js?v=3.2" defer></script>
+<link rel="stylesheet" href="./ultimate.css"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#10213a"><script src="./i18n-v31.js?v=3.3-brand1" defer></script><script src="./ultimate-shell.js?v=3.3-brand1" defer></script><link rel="stylesheet" href="./community.css?v=3.3"><script src="./community-shell.js?v=3.3" defer></script><script src="./community-account.js?v=3.3" defer></script><link rel="stylesheet" href="./insights.css"><script src="./experience-plus.js" defer></script></head>
 <body>
   <a class="skip-link" href="#content">Đến nội dung</a>
   <header class="header">
     <div class="wrap header-inner">
-      <a class="brand" href="./index.html" aria-label="Traffic Usage Lab, trang chủ">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>Traffic Usage Lab</span>
+      <a class="brand" href="./index.html" aria-label="TRAFFIC USAGE LAB STUDIO, trang chủ">
+        <img class="traffic-icon" src="./traffic-icon.webp" alt="" width="42" height="42">
+        <span>TRAFFIC USAGE LAB STUDIO</span>
       </a>
       <nav aria-label="Điều hướng chính"><a href="./index.html">Tổng quan</a><a href="./map.html">Bản đồ</a><a href="./simulation.html">Mô phỏng &amp; VSL</a><a href="./forecast.html">Dự báo ML</a><a href="./camera.html">Camera AI</a><a href="./assistant.html">Trợ lý</a><a href="./account.html" aria-current="page">Tài khoản</a><a href="./library.html">Thư viện</a><a href="./admin.html" id="admin-nav" hidden>Quản trị</a></nav>
       <button type="button" class="button button-outline theme-toggle" id="theme-toggle" aria-pressed="false">Giao diện tối</button>
@@ -24,8 +27,8 @@
   <main id="content">
     <section class="tool-page wrap">
       <div class="tool-heading">
-        <h1>Tài khoản và camera</h1>
-        <p>Đăng nhập để tạo mã camera và xem camera thuộc tài khoản của bạn.</p>
+        <h1>Tài khoản, hồ sơ và cài đặt</h1>
+        <p>Đăng nhập để lưu dữ liệu và quản lý camera. Bạn cũng có thể dùng khách mà không cần đăng ký.</p>
       </div>
 
       <p id="account-status" class="status" role="status">Đang tải tài khoản…</p>
@@ -34,6 +37,7 @@
           <button type="button" class="button button-outline" id="use-login" aria-pressed="true">Đăng nhập</button>
           <button type="button" class="button button-outline" id="use-register" aria-pressed="false">Tạo tài khoản</button>
         </div>
+        <a class="button button-outline" href="./index.html?guest=1">Tiếp tục với tư cách khách</a>
         <h2 id="auth-title">Đăng nhập</h2>
         <form class="stack-form" id="auth-form">
           <label id="full-name-label" hidden>Họ và tên
@@ -65,11 +69,14 @@
           <ul id="owned-cameras" class="owned-cameras"></ul>
         </section>
       </div>
+
+      <section id="settings" class="profile-section panel"><h2>Cài đặt tài khoản</h2><div class="profile-layout"><div class="profile-links"><a href="#profile-title">Hồ sơ của bạn</a><a href="#camera-list-title">Camera của bạn</a><a href="#community">Cộng đồng</a><a href="./library.html">Thư viện của bạn</a></div><div class="stack-form"><form id="profile-name-form" class="stack-form" hidden><label>Tên hiển thị<input id="display-name" required minlength="2" maxlength="100" autocomplete="name"></label><button class="button button-primary">Lưu tên</button></form><label>Giao diện<select id="settings-theme"><option value="light">Sáng</option><option value="dark">Tối</option></select></label><label>Ngôn ngữ<select id="settings-language"><option value="vi">Tiếng Việt</option><option value="en">English</option></select></label><button type="button" class="button button-outline" id="settings-tour">Chạy lại hướng dẫn</button><p class="muted">Giao diện và ngôn ngữ được ghi nhớ trên trình duyệt.</p><form id="settings-password-form" class="stack-form" hidden><h3>Đổi mật khẩu</h3><label>Mật khẩu hiện tại<input id="old-password" type="password" autocomplete="current-password" required minlength="12" maxlength="128"></label><label>Mật khẩu mới<input id="new-password" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label><button class="button button-outline">Đổi mật khẩu</button><p class="muted">Đổi mật khẩu sẽ đăng xuất tất cả phiên của tài khoản.</p></form><p id="owner-password-note" hidden>Mật khẩu Owner Admin được quản lý bằng cấu hình máy chủ.</p></div></div></section>
+      <section id="community" class="profile-section panel"><h2>Cộng đồng</h2><p class="muted">Xem các mốc do thành viên tự chọn chia sẻ. Không công khai email, vị trí, camera, nội dung trò chuyện hoặc lịch sử truy cập. Mốc do thành viên tự khai, không phải hoạt động đã xác minh.</p><p id="community-guest">Đăng nhập để xem cộng đồng hoặc chọn chia sẻ mốc của bạn.</p><div id="community-private" hidden><label class="share-check"><input id="community-switch" type="checkbox">Cho phép chia sẻ mốc ẩn danh (tùy chọn)</label><p>Mã cộng đồng: <strong id="community-alias">—</strong></p><div id="community-milestones"></div><p class="muted">Tắt chia sẻ sẽ xóa mã và tất cả mốc đã chia sẻ.</p><button type="button" class="button button-outline" id="community-refresh">Làm mới cộng đồng</button><ul id="community-feed" class="community-list"></ul></div><p id="community-status" role="status"></p></section>
     </section>
   </main>
   <footer class="footer">
     <div class="wrap footer-inner">
-      <a class="brand" href="./index.html">Traffic Usage Lab</a>
+      <a class="brand" href="./index.html">TRAFFIC USAGE LAB STUDIO</a>
       <span>Nền tảng phân tích giao thông</span>
     </div>
   </footer>

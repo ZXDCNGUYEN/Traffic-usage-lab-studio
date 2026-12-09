@@ -1,21 +1,24 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-traffic-page="assistant">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Trợ lý | Traffic Usage Lab</title>
+  <title>Trợ lý | TRAFFIC USAGE LAB STUDIO</title>
   <script src="./shell.js"></script>
   <link rel="stylesheet" href="./style.css">
   
-  <script src="./common.js" defer></script><script src="./assistant.js" defer></script>
-</head>
+  <script src="./common.js" defer></script><script src="./assistant.js?v=3.3" defer></script>
+  <link rel="stylesheet" href="./traffic-extra.css">
+  <link rel="icon" href="./traffic-icon.webp" type="image/webp">
+  <script src="./traffic-nav.js?v=3.2" defer></script>
+<link rel="stylesheet" href="./ultimate.css"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#10213a"><script src="./i18n-v31.js?v=3.3-brand1" defer></script><script src="./ultimate-shell.js?v=3.3-brand1" defer></script><link rel="stylesheet" href="./community.css?v=3.3"><script src="./community-shell.js?v=3.3" defer></script><link rel="stylesheet" href="./insights.css"><script src="./experience-plus.js" defer></script></head>
 <body>
   <a class="skip-link" href="#content">Đến nội dung</a>
   <header class="header">
     <div class="wrap header-inner">
-      <a class="brand" href="./index.html" aria-label="Traffic Usage Lab, trang chủ">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>Traffic Usage Lab</span>
+      <a class="brand" href="./index.html" aria-label="TRAFFIC USAGE LAB STUDIO, trang chủ">
+        <img class="traffic-icon" src="./traffic-icon.webp" alt="" width="42" height="42">
+        <span>TRAFFIC USAGE LAB STUDIO</span>
       </a>
       <nav aria-label="Điều hướng chính"><a href="./index.html">Tổng quan</a><a href="./map.html">Bản đồ</a><a href="./simulation.html">Mô phỏng &amp; VSL</a><a href="./forecast.html">Dự báo ML</a><a href="./camera.html">Camera AI</a><a href="./assistant.html" aria-current="page">Trợ lý</a><a href="./account.html">Tài khoản</a><a href="./library.html">Thư viện</a><a href="./admin.html" id="admin-nav" hidden>Quản trị</a></nav>
       <button type="button" class="button button-outline theme-toggle" id="theme-toggle" aria-pressed="false">Giao diện tối</button>
@@ -28,8 +31,9 @@
         <p>Hỏi về dữ liệu đã ghi nhận hoặc đính kèm kết quả đối chiếu từ thư viện.</p>
       </div>
       <div class="panel chat-panel">
-        <p id="assistant-status" class="status" role="status">Đang kiểm tra Gemini…</p>
-        <p id="assistant-login" hidden><a class="account-link" href="./account.html">Đăng nhập để dùng trợ lý</a></p>
+        <p id="assistant-status" class="status" role="status">Đang kiểm tra trợ lý AI…</p>
+        <p class="muted">Câu hỏi, lịch sử hội thoại và dữ liệu đối chiếu có thể được gửi tới GLM hoặc Gemini đã cấu hình. Không nhập mật khẩu, API key hoặc dữ liệu nhận dạng cá nhân.</p>
+        <p id="assistant-login" hidden><a class="account-link" href="./account.html">Đăng nhập để dùng GLM đầy đủ; khách vẫn tra cứu được số liệu.</a></p>
         <div class="chat-log" id="chat-log" role="log" aria-label="Hội thoại" aria-live="polite"></div>
         <form id="assistant-form" class="stack-form">
           <div class="chat-context">
@@ -38,18 +42,18 @@
           </div>
           <p class="status" id="compare-period" hidden></p>
           <label>Tin nhắn<textarea id="question" rows="3" required maxlength="1200" placeholder="Nhập câu hỏi hoặc dùng mic"></textarea></label>
-          <div class="actions compact-actions">
+          <p class="muted">Copilot: thử “Mở bản đồ”, “Mở thư viện”, “Chạy thuật toán Dijkstra”, “Mở mô phỏng”, “Tạo báo cáo giao thông” hoặc “Đọc kết quả cho tôi”. Lệnh chỉ điều hướng nội bộ; AI không tự thao tác quản trị.</p><div class="actions compact-actions">
             <button type="button" class="button button-outline" id="voice-input" aria-pressed="false">Dùng mic</button>
             <button type="submit" class="button button-primary" id="ask" disabled>Gửi</button>
           </div>
-          <p class="status" id="voice-status" role="status"></p>
+          <p class="muted">Nhập giọng nói tiếng Việt, sửa văn bản trước khi gửi. Nếu trình duyệt xử lý nhận dạng online, âm thanh có thể được gửi tới dịch vụ nhận dạng của trình duyệt.</p><p class="status" id="voice-status" role="status"></p>
         </form>
       </div>
     </section>
   </main>
   <footer class="footer">
     <div class="wrap footer-inner">
-      <a class="brand" href="./index.html">Traffic Usage Lab</a>
+      <a class="brand" href="./index.html">TRAFFIC USAGE LAB STUDIO</a>
       <span>Nền tảng phân tích giao thông</span>
     </div>
   </footer>

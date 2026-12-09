@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi" data-traffic-page="traffic-control">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tổng hợp lưu lượng giao thông | TRAFFIC USAGE LAB STUDIO</title>
+  <script src="./shell.js"></script>
+  <link rel="stylesheet" href="./style.css">
+  
+  <script src="./common.js" defer></script><script src="./traffic-control.js" defer></script>
+  <link rel="stylesheet" href="./traffic-extra.css">
+  <link rel="icon" href="./traffic-icon.webp" type="image/webp">
+  <script src="./traffic-nav.js?v=3.2" defer></script>
+<link rel="stylesheet" href="./ultimate.css"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#10213a"><script src="./i18n-v31.js?v=3.3-brand1" defer></script><script src="./ultimate-shell.js?v=3.3-brand1" defer></script><link rel="stylesheet" href="./community.css?v=3.3"><script src="./community-shell.js?v=3.3" defer></script><link rel="stylesheet" href="./insights.css"><script src="./experience-plus.js" defer></script></head>
+<body>
+  <a class="skip-link" href="#content">Đến nội dung</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html" aria-label="TRAFFIC USAGE LAB STUDIO, trang chủ">
+        <img class="traffic-icon" src="./traffic-icon.webp" alt="" width="42" height="42">
+        <span>TRAFFIC USAGE LAB STUDIO</span>
+      </a>
+      <nav aria-label="Điều hướng chính"><a href="./index.html">Tổng quan</a><a href="./map.html">Bản đồ</a><a href="./simulation.html">Mô phỏng &amp; VSL</a><a href="./forecast.html">Dự báo ML</a><a href="./camera.html">Camera AI</a><a href="./assistant.html">Trợ lý</a><a href="./account.html">Tài khoản</a><a href="./library.html">Thư viện</a><a href="./admin.html" id="admin-nav" hidden>Quản trị</a></nav>
+      <button type="button" class="button button-outline theme-toggle" id="theme-toggle" aria-pressed="false">Giao diện tối</button>
+    </div>
+  </header>
+  <main id="content"><section class="tool-page wrap traffic-extra"><div class="tool-heading"><h1>Tổng hợp lưu lượng giao thông</h1></div><p>Nguyên mẫu dành cho quản trị viên của dự án. Không phải hệ thống chính thức của CSGT và không điều khiển đèn, biển báo hay xử phạt.</p><section class="panel"><h2>Bảng điều hành số liệu 24 giờ</h2><p>Chỉ các camera có chủ sở hữu tự nguyện chia sẻ. Không truyền video, ảnh, biển số, khuôn mặt hay thông tin chủ sở hữu. Các giá trị là thống kê mẫu, không phải tổng lưu lượng toàn thành phố.</p><button id="control-refresh" class="button button-primary">Làm mới</button><p id="control-status" role="status"></p><div class="table-scroll"><table><thead><tr><th>Đoạn đường</th><th>Chỉ số</th><th>Camera</th><th>Mẫu</th><th>Trung bình</th><th>Gần nhất</th></tr></thead><tbody id="control-rows"></tbody></table></div><a href="./camera.html">Quản lý chia sẻ camera của tôi</a></section></section></main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="./index.html">TRAFFIC USAGE LAB STUDIO</a>
+      <span>Nền tảng phân tích giao thông</span>
+    </div>
+  </footer>
+</body>
+</html>

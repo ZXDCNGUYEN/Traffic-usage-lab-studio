@@ -21,3 +21,17 @@ services:
         sync: false
       - key: TRAFFIC_OWNER_PASSWORD
         sync: false
+      - key: GLM_API_KEY
+        sync: false
+      - key: GLM_MODEL
+        value: glm-4.7-flash
+      - key: TRAFFIC_GEMINI_FALLBACK
+        value: '0'
+      - key: TRAFFIC_HTTP_CONCURRENT
+        value: '24'
+      - key: TRAFFIC_AI_CONCURRENT
+        value: '2'
+      - key: TRAFFIC_AI_PER_USER_MIN
+        value: '6'
+      - key: TRAFFIC_AI_GLOBAL_MIN
+        value: '12'

@@ -116,13 +116,16 @@ function showPlace(index) {
   coord.textContent = place.latitude.toFixed(4) + ", " + place.longitude.toFixed(4);
   coord.target = "_blank";
   coord.rel = "noopener";
+  const source = document.createElement("a");
+  if (place.source) { source.href=place.source; source.textContent="Xem tài liệu tham khảo"; source.target="_blank"; source.rel="noopener noreferrer"; }
   showFacts(byId("location-facts"), [
-    ["Vị trí tham chiếu", coord],
+    ["Vị trí tham chiếu (gần đúng)", coord],
+    ["Nguồn hồ sơ", place.source ? source : "Chưa có nguồn chi tiết"],
     ["Hướng theo dõi", place.directions],
     ["Chỉ số cần quan sát", place.watch],
     ["Yếu tố môi trường", place.environment]
   ].filter(([, value]) => value));
-  for (const [id, page] of [["forecast", "forecast"], ["camera", "camera"], ["assistant", "assistant"]]) {
+  for (const [id, page] of [["route", "route"], ["forecast", "forecast"], ["camera", "camera"], ["assistant", "assistant"]]) {
     byId("location-" + id).href = "./" + page + ".html?place=" + encodeURIComponent(place.id);
   }
 }

@@ -1,21 +1,24 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-traffic-page="map">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bản đồ | Traffic Usage Lab</title>
+  <title>Bản đồ | TRAFFIC USAGE LAB STUDIO</title>
   <script src="./shell.js"></script>
   <link rel="stylesheet" href="./style.css">
   
   <script src="./common.js" defer></script><script src="./map.js" defer></script>
-</head>
+  <link rel="stylesheet" href="./traffic-extra.css">
+  <link rel="icon" href="./traffic-icon.webp" type="image/webp">
+  <script src="./traffic-nav.js?v=3.2" defer></script>
+<script src="./map-extra.js" defer></script><link rel="stylesheet" href="./ultimate.css"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#10213a"><script src="./i18n-v31.js?v=3.3-brand1" defer></script><script src="./ultimate-shell.js?v=3.3-brand1" defer></script><link rel="stylesheet" href="./community.css?v=3.3"><script src="./community-shell.js?v=3.3" defer></script><link rel="stylesheet" href="./insights.css"><script src="./experience-plus.js" defer></script></head>
 <body>
   <a class="skip-link" href="#content">Đến nội dung</a>
   <header class="header">
     <div class="wrap header-inner">
-      <a class="brand" href="./index.html" aria-label="Traffic Usage Lab, trang chủ">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>Traffic Usage Lab</span>
+      <a class="brand" href="./index.html" aria-label="TRAFFIC USAGE LAB STUDIO, trang chủ">
+        <img class="traffic-icon" src="./traffic-icon.webp" alt="" width="42" height="42">
+        <span>TRAFFIC USAGE LAB STUDIO</span>
       </a>
       <nav aria-label="Điều hướng chính"><a href="./index.html">Tổng quan</a><a href="./map.html" aria-current="page">Bản đồ</a><a href="./simulation.html">Mô phỏng &amp; VSL</a><a href="./forecast.html">Dự báo ML</a><a href="./camera.html">Camera AI</a><a href="./assistant.html">Trợ lý</a><a href="./account.html">Tài khoản</a><a href="./library.html">Thư viện</a><a href="./admin.html" id="admin-nav" hidden>Quản trị</a></nav>
       <button type="button" class="button button-outline theme-toggle" id="theme-toggle" aria-pressed="false">Giao diện tối</button>
@@ -24,7 +27,7 @@
   <main id="content">
 <section class="tool-page wrap">
   <div class="tool-heading"><h1>Bản đồ trọng điểm</h1><p>Chọn khu vực để duyệt các điểm trọng yếu và xem hồ sơ vị trí.</p></div>
-  <div class="area-controls">
+  <div class="actions"><a class="button button-primary" href="./route.html">Chỉ đường thông minh</a></div><section id="priority-cities" class="panel traffic-extra"><h2>Các vị trí trọng điểm</h2><p>Chọn một trong 5 thành phố để xem danh mục khảo sát đề xuất.</p><div id="city-buttons" class="actions"></div></section><div class="area-controls">
     <label>Khu vực<select id="area" disabled><option>Đang tải…</option></select></label>
     <p id="coverage" class="section-note"></p>
   </div>
@@ -47,7 +50,7 @@
         <p id="location-summary" class="muted"></p>
         <dl class="facts" id="location-facts"></dl>
         <div class="actions compact-actions">
-          <a class="button button-primary" id="location-forecast" href="./forecast.html">Dự báo tại đây</a>
+          <a class="button button-primary" id="location-route" href="./route.html">Tìm đường từ đây</a><a class="button button-primary" id="location-forecast" href="./forecast.html">Dự báo tại đây</a>
           <a class="button button-outline" id="location-camera" href="./camera.html">Mở camera</a>
           <a class="button button-quiet" id="location-assistant" href="./assistant.html">Hỏi trợ lý</a>
         </div>
@@ -59,7 +62,7 @@
   </main>
   <footer class="footer">
     <div class="wrap footer-inner">
-      <a class="brand" href="./index.html">Traffic Usage Lab</a>
+      <a class="brand" href="./index.html">TRAFFIC USAGE LAB STUDIO</a>
       <span>Nền tảng phân tích giao thông</span>
     </div>
   </footer>

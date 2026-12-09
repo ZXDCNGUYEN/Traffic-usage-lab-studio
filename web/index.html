@@ -1,59 +1,71 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-traffic-page="index">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="./common.js" defer></script><script src="./reviews.js" defer></script>
-  <title>Tổng quan | Traffic Usage Lab</title>
+  <title>Tổng quan | TRAFFIC USAGE LAB STUDIO</title><link rel="stylesheet" href="./home-v31.css"><script src="./home-v31.js" defer></script>
   <script src="./shell.js"></script>
   <link rel="stylesheet" href="./style.css">
   
 
-</head>
+  <link rel="stylesheet" href="./traffic-extra.css">
+  <link rel="icon" href="./traffic-icon.webp" type="image/webp">
+  <script src="./traffic-nav.js?v=3.2" defer></script>
+<link rel="stylesheet" href="./ultimate.css"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#10213a"><script src="./i18n-v31.js?v=3.3-brand1" defer></script><script src="./ultimate-shell.js?v=3.3-brand1" defer></script><link rel="stylesheet" href="./community.css?v=3.3"><script src="./community-shell.js?v=3.3" defer></script><link rel="stylesheet" href="./insights.css"><script src="./experience-plus.js" defer></script></head>
 <body>
   <a class="skip-link" href="#content">Đến nội dung</a>
   <header class="header">
     <div class="wrap header-inner">
-      <a class="brand" href="./index.html" aria-label="Traffic Usage Lab, trang chủ">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>Traffic Usage Lab</span>
+      <a class="brand" href="./index.html" aria-label="TRAFFIC USAGE LAB STUDIO, trang chủ">
+        <img class="traffic-icon" src="./traffic-icon.webp" alt="" width="42" height="42">
+        <span>TRAFFIC USAGE LAB STUDIO</span>
       </a>
       <nav aria-label="Điều hướng chính"><a href="./index.html" aria-current="page">Tổng quan</a><a href="./map.html">Bản đồ</a><a href="./simulation.html">Mô phỏng &amp; VSL</a><a href="./forecast.html">Dự báo ML</a><a href="./camera.html">Camera AI</a><a href="./assistant.html">Trợ lý</a><a href="./account.html">Tài khoản</a><a href="./library.html">Thư viện</a><a href="./admin.html" id="admin-nav" hidden>Quản trị</a></nav>
       <button type="button" class="button button-outline theme-toggle" id="theme-toggle" aria-pressed="false">Giao diện tối</button>
     </div>
   </header>
   <main id="content">
-    <section class="hero wrap" aria-labelledby="intro-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> HỆ THỐNG GIAO THÔNG</p>
-        <h1 id="intro-title">Nền tảng phân tích<br class="desktop-break"> giao thông<span class="period">.</span></h1>
-        <p class="intro">Traffic Usage Lab gom số liệu từ camera, cảm biến IoT và nguồn tham chiếu để người dùng quan sát giao thông, so sánh các thời điểm và thử phương án điều hành.</p>
-        <div class="actions">
-          <a class="button button-primary" href="./simulation.html">Khám phá mô phỏng</a>
-          <a class="button button-quiet" href="./map.html">Mở bản đồ</a>
-        </div>
+    <section class="wrap home-intro" aria-labelledby="intro-title">
+      <div class="home-hero-copy">
+        <span class="home-version">TRAFFIC USAGE LAB STUDIO</span>
+        <h1 id="intro-title">Trung tâm điều hành nghiên cứu giao thông</h1>
+        <p class="home-lead">Một không gian cho dữ liệu, mô phỏng và AI.</p>
+        <p>Khám phá số liệu công bố, thử phương án giao thông giả lập, phân tích camera của bạn và hỏi trợ lý GLM. Không cần đăng nhập để trải nghiệm mô phỏng.</p>
+        <div class="home-actions"><a class="home-primary" href="./route.html">Chỉ đường thông minh <span aria-hidden="true">↗</span></a><a class="home-secondary" href="./twin.html">Thử Digital Twin</a></div>
+        <p class="home-disclaimer">Nguyên mẫu nghiên cứu · không phải điều hành giao thông thực tế.</p>
       </div>
-
-      <div class="platform-overview" aria-labelledby="platform-title">
-        <h2 id="platform-title">Cấu trúc hệ thống</h2>
-        <dl>
-          <div><dt>Dữ liệu</dt><dd>Hồ sơ vị trí, quan sát theo thời gian và camera.</dd></div>
-          <div><dt>Phân tích</dt><dd>Mô phỏng, mô hình dự báo và trợ lý giao thông.</dd></div>
-          <div><dt>Hiển thị</dt><dd>Bản đồ, thống kê và trạng thái biển cảnh báo.</dd></div>
-        </dl>
-      </div>
+      <div class="home-art"><img src="./icon-512.png" alt="Minh họa phân tích giao thông thông minh" width="512" height="512"><div class="home-art-label">GLM · DIGITAL TWIN · TRAFFIC DATA</div></div>
     </section>
-
-
-    <section class="architecture wrap module-home" aria-labelledby="home-modules">
-      <div class="section-heading"><h2 id="home-modules">Công cụ Traffic Usage Lab</h2></div>
-      <div class="module-grid">
-        <a class="module-tile" href="./map.html"><h3>Bản đồ trọng điểm</h3><p>Xem danh sách và hồ sơ của từng vị trí theo khu vực.</p></a>
-        <a class="module-tile" href="./forecast.html"><h3>Dự báo từ dữ liệu</h3><p>Huấn luyện mô hình từ dữ liệu quan sát theo biến và mục tiêu đã cấu hình.</p></a>
-        <a class="module-tile" href="./camera.html"><h3>Camera AI</h3><p>Phân tích phương tiện, thời tiết, chướng ngại và đèn tín hiệu.</p></a>
-        <a class="module-tile" href="./assistant.html"><h3>Trợ lý giao thông</h3><p>Hỏi về giao thông hoặc chọn hồ sơ vị trí để thêm ngữ cảnh.</p></a>
-      </div>
+    <section class="wrap welcome-card" id="welcome-panel" aria-label="Bắt đầu"></section>
+    <section class="wrap home-status" aria-label="Trạng thái hệ thống">
+      <article><span class="home-kpi-label">Máy chủ</span><strong id="home-server">Đang kiểm tra…</strong></article>
+      <article><span class="home-kpi-label">AI đã cấu hình</span><strong id="home-ai">—</strong></article>
+      <article><span class="home-kpi-label">Mốc tham chiếu</span><strong id="home-refs">—</strong><small>Dữ liệu lịch sử</small></article>
+      <article><span class="home-kpi-label">Vai trò hiện tại</span><strong id="home-role">—</strong></article>
     </section>
+    <section class="wrap home-tools" aria-labelledby="home-modules">
+      <p class="eyebrow">TRAFFIC WORKSPACE</p><h2 id="home-modules">Công cụ nổi bật</h2>
+<h3 class="home-group">Mô phỏng và nghiên cứu</h3><div class="home-grid">
+<a class="home-tile" href="./twin.html"><div class="home-tile-top"><span>01</span><span aria-hidden="true">↗</span></div><h4>Digital Twin</h4><p>Chạy mô phỏng giao lộ 2D, lưu và so sánh hai phương án.</p></a>
+<a class="home-tile" href="./route.html"><div class="home-tile-top"><span>02</span><span aria-hidden="true">↗</span></div><h4>Chỉ đường thông minh</h4><p>Tìm tuyến đường theo thời gian hoặc quãng đường trên bản đồ thực.</p></a>
+<a class="home-tile" href="./simulation.html"><div class="home-tile-top"><span>03</span><span aria-hidden="true">↗</span></div><h4>Mô phỏng &amp; VSL</h4><p>Phát lại dữ liệu mô phỏng và thử giới hạn tốc độ.</p></a>
+</div>
+<h3 class="home-group">Phân tích và dữ liệu</h3><div class="home-grid"><a class="home-tile" href="./analytics.html"><h4>Thống kê &amp; phân tích</h4><p>Biểu đồ tròn, Donut, chuỗi thời gian và dự báo.</p></a><a class="home-tile" href="./workspace.html"><h4>Workspace cá nhân</h4><p>Lưu dự án, mô phỏng và địa điểm yêu thích.</p></a><a class="home-tile" href="./help.html"><h4>Trung tâm trợ giúp</h4><p>Hướng dẫn từng bước và phím tắt.</p></a>
+<a class="home-tile" href="./ultimate.html"><div class="home-tile-top"><span>04</span><span aria-hidden="true">↗</span></div><h4>Trung tâm phân tích</h4><p>Báo cáo, thời tiết, heatmap và phát lại dữ liệu cá nhân.</p></a>
+<a class="home-tile" href="./statistics.html"><div class="home-tile-top"><span>05</span><span aria-hidden="true">↗</span></div><h4>Thư viện số liệu</h4><p>Nguồn công bố, dữ liệu quan sát và chênh lệch có đơn vị.</p></a>
+<a class="home-tile" href="./library.html"><div class="home-tile-top"><span>06</span><span aria-hidden="true">↗</span></div><h4>Thư viện dữ liệu gốc</h4><p>Xem nguồn tham chiếu và đối chiếu với số đo camera hoặc thiết bị IoT của bạn.</p></a>
+<a class="home-tile" href="./map.html"><div class="home-tile-top"><span>07</span><span aria-hidden="true">↗</span></div><h4>Bản đồ trọng điểm</h4><p>Duyệt điểm tham chiếu tại 5 thành phố.</p></a>
+<a class="home-tile" href="./forecast.html"><div class="home-tile-top"><span>08</span><span aria-hidden="true">↗</span></div><h4>Dự báo ML</h4><p>Dự báo từ các quan sát đã cấu hình.</p></a>
+<a class="home-tile" href="./camera.html"><div class="home-tile-top"><span>09</span><span aria-hidden="true">↗</span></div><h4>Camera AI</h4><p>Quản lý camera riêng, mã QR và số đo tự nguyện chia sẻ.</p></a>
+</div>
+<h3 class="home-group">Tài khoản và hỗ trợ</h3><div class="home-grid">
+<a class="home-tile" href="./assistant.html"><div class="home-tile-top"><span>10</span><span aria-hidden="true">↗</span></div><h4>Traffic Copilot</h4><p>Hỏi GLM, nhập bằng giọng nói và điều hướng Copilot.</p></a>
+<a class="home-tile" href="./account.html"><div class="home-tile-top"><span>11</span><span aria-hidden="true">↗</span></div><h4>Tài khoản</h4><p>Đăng nhập, đăng ký và quản lý thiết bị của bạn.</p></a>
+<a class="home-tile" href="./guide.html"><div class="home-tile-top"><span>12</span><span aria-hidden="true">↗</span></div><h4>Hướng dẫn sử dụng</h4><p>Bắt đầu nhanh và hiểu giới hạn dữ liệu.</p></a>
+<a class="home-tile" href="./ultimate.html#v3-feedback"><div class="home-tile-top"><span>13</span><span aria-hidden="true">↗</span></div><h4>Góp ý và báo lỗi</h4><p>Gửi góp ý riêng trong trung tâm phân tích.</p></a>
+</div>
+</section>
       <section class="simulation" aria-labelledby="trust-title">
       <div class="wrap">
         <div class="section-heading"><h2 id="trust-title">Dữ liệu và phản hồi</h2></div>
@@ -90,7 +102,7 @@
   </main>
   <footer class="footer">
     <div class="wrap footer-inner">
-      <a class="brand" href="./index.html">Traffic Usage Lab</a>
+      <a class="brand" href="./index.html">TRAFFIC USAGE LAB STUDIO</a>
       <span>Nền tảng phân tích giao thông</span>
     </div>
   </footer>

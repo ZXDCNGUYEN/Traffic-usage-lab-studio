@@ -6,3 +6,10 @@ __pycache__/
 data/accounts.sqlite3*
 web/vendor/
 web/models/
+
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+backups/
+*.backup
