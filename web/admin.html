@@ -5,25 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quản trị | TRAFFIC USAGE LAB STUDIO</title>
   <script src="./shell.js"></script>
-  <link rel="stylesheet" href="./style.css">
   
   <script src="./common.js" defer></script><script src="./admin.js" defer></script>
-  <link rel="stylesheet" href="./traffic-extra.css">
-  <link rel="icon" href="./traffic-icon.webp" type="image/webp">
-  <script src="./traffic-nav.js?v=3.2" defer></script>
-<link rel="stylesheet" href="./ultimate.css"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#10213a"><script src="./i18n-v31.js?v=3.3-brand1" defer></script><script src="./ultimate-shell.js?v=3.3-brand1" defer></script><link rel="stylesheet" href="./community.css?v=3.3"><script src="./community-shell.js?v=3.3" defer></script><link rel="stylesheet" href="./insights.css"><script src="./experience-plus.js" defer></script></head>
+  <link rel="icon" href="./brand/logo-mark.svg?v=5" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#262421"><script src="./i18n-v31.js?v=5.1" defer></script><script src="./ultimate-shell.js?v=4.4" defer></script><script src="./community-shell.js?v=4.4" defer></script><script src="./experience-plus.js?v=5.2" defer></script><link rel="apple-touch-icon" href="./brand/apple-touch-icon.png?v=5"><link rel="stylesheet" href="./css/tokens.css?v=5.2"><link rel="stylesheet" href="./css/base.css?v=5.2"><link rel="stylesheet" href="./css/components.css?v=5.3"></head>
 <body>
   <a class="skip-link" href="#content">Đến nội dung</a>
-  <header class="header">
-    <div class="wrap header-inner">
-      <a class="brand" href="./index.html" aria-label="TRAFFIC USAGE LAB STUDIO, trang chủ">
-        <img class="traffic-icon" src="./traffic-icon.webp" alt="" width="42" height="42">
-        <span>TRAFFIC USAGE LAB STUDIO</span>
-      </a>
-      <nav aria-label="Điều hướng chính"><a href="./index.html">Tổng quan</a><a href="./map.html">Bản đồ</a><a href="./simulation.html">Mô phỏng &amp; VSL</a><a href="./forecast.html">Dự báo ML</a><a href="./camera.html">Camera AI</a><a href="./assistant.html">Trợ lý</a><a href="./account.html">Tài khoản</a><a href="./library.html">Thư viện</a><a href="./admin.html" id="admin-nav" aria-current="page">Quản trị</a></nav>
-      <button type="button" class="button button-outline theme-toggle" id="theme-toggle" aria-pressed="false">Giao diện tối</button>
-    </div>
-  </header>
+  <script src="./layout.js?v=4.5"></script>
   <main id="content">
     <section class="tool-page wrap">
       <div class="tool-heading">
@@ -35,14 +23,14 @@
       <div class="library-content">
         <section class="panel">
           <h2>Tài khoản</h2>
-          <div class="table-scroll"><table>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng tài khoản"><table>
             <thead><tr><th>Họ tên</th><th>Email</th><th>Trạng thái</th><th>Quản lý</th></tr></thead>
             <tbody id="admin-users"></tbody>
           </table></div>
         </section>
         <section class="panel">
           <h2>Lượt truy cập theo trình duyệt</h2>
-          <div class="table-scroll"><table>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng lượt truy cập"><table>
             <thead><tr><th>Người truy cập</th><th>Vào gần nhất</th><th>Trang gần nhất</th><th>Lượt mở</th><th>Quản lý</th></tr></thead>
             <tbody id="admin-visitors"></tbody>
           </table></div>
@@ -50,11 +38,6 @@
       </div>
     </section>
   </main>
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <a class="brand" href="./index.html">TRAFFIC USAGE LAB STUDIO</a>
-      <span>Nền tảng phân tích giao thông</span>
-    </div>
-  </footer>
+  <footer class="footer" data-layout="v4"></footer>
 </body>
 </html>

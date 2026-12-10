@@ -5,31 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Thư viện số liệu | TRAFFIC USAGE LAB STUDIO</title>
   <script src="./shell.js"></script>
-  <link rel="stylesheet" href="./style.css">
   
   <script src="./common.js" defer></script><script src="./statistics.js" defer></script>
-  <link rel="stylesheet" href="./traffic-extra.css">
-  <link rel="icon" href="./traffic-icon.webp" type="image/webp">
-  <script src="./traffic-nav.js?v=3.2" defer></script>
-<link rel="stylesheet" href="./ultimate.css"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#10213a"><script src="./i18n-v31.js?v=3.3-brand1" defer></script><script src="./ultimate-shell.js?v=3.3-brand1" defer></script><link rel="stylesheet" href="./community.css?v=3.3"><script src="./community-shell.js?v=3.3" defer></script><link rel="stylesheet" href="./insights.css"><script src="./experience-plus.js" defer></script></head>
+  <link rel="icon" href="./brand/logo-mark.svg?v=5" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#262421"><script src="./i18n-v31.js?v=5.1" defer></script><script src="./ultimate-shell.js?v=4.4" defer></script><script src="./community-shell.js?v=4.4" defer></script><script src="./experience-plus.js?v=5.2" defer></script><link rel="apple-touch-icon" href="./brand/apple-touch-icon.png?v=5"><link rel="stylesheet" href="./css/tokens.css?v=5.2"><link rel="stylesheet" href="./css/base.css?v=5.2"><link rel="stylesheet" href="./css/components.css?v=5.3"></head>
 <body>
   <a class="skip-link" href="#content">Đến nội dung</a>
-  <header class="header">
-    <div class="wrap header-inner">
-      <a class="brand" href="./index.html" aria-label="TRAFFIC USAGE LAB STUDIO, trang chủ">
-        <img class="traffic-icon" src="./traffic-icon.webp" alt="" width="42" height="42">
-        <span>TRAFFIC USAGE LAB STUDIO</span>
-      </a>
-      <nav aria-label="Điều hướng chính"><a href="./index.html">Tổng quan</a><a href="./map.html">Bản đồ</a><a href="./simulation.html">Mô phỏng &amp; VSL</a><a href="./forecast.html">Dự báo ML</a><a href="./camera.html">Camera AI</a><a href="./assistant.html">Trợ lý</a><a href="./account.html">Tài khoản</a><a href="./library.html">Thư viện</a><a href="./admin.html" id="admin-nav" hidden>Quản trị</a></nav>
-      <button type="button" class="button button-outline theme-toggle" id="theme-toggle" aria-pressed="false">Giao diện tối</button>
-    </div>
-  </header>
-  <main id="content"><section class="tool-page wrap traffic-extra"><div class="tool-heading"><h1>Thư viện số liệu</h1></div><p>Thống kê theo mã đoạn đường, chỉ số và thời gian. Nguồn lịch sử được hiển thị riêng, không phải số liệu trực tiếp.</p><section class="panel"><form id="stat-filter" class="traffic-extra-grid"><label>Đoạn đường<select id="stat-location"><option value="">Tất cả đoạn</option></select></label><label>Từ ngày<input type="date" id="stat-start"></label><label>Đến ngày<input type="date" id="stat-end"></label><button class="button button-primary">Tổng hợp</button></form><p id="stat-status" role="status"></p><a id="stat-ask" class="button button-outline" href="./assistant.html">Hỏi trợ lý về đoạn này</a> <a class="button button-outline" href="./library.html">Thư viện dữ liệu gốc</a></section><section class="panel"><h2>Dữ liệu đã công bố trên Internet</h2><p>Chỉ các nguồn đã được lưu/kiểm tra. Nguồn chưa có số liệu sẽ không được tự điền.</p><div id="published-list" class="source-list"></div></section><section class="panel"><h2>Đối chiếu mốc công bố lịch sử</h2><p>Chỉ quy đổi xe/giờ sang xe/phút khi có số đo lưu lượng cùng mã đoạn. Chênh lệch số học này chưa xác minh cùng hướng, làn và thời gian; không phải sai số camera.</p><div id="benchmark-list" class="source-list"></div></section><section class="panel"><h2>Tổng hợp dữ liệu tham chiếu và camera/IoT của bạn</h2><p>Chênh lệch = trung bình quan sát − trung bình tham chiếu. Cùng chỉ số, đơn vị và mã vị trí; vẫn cần kiểm tra thời điểm, hướng, làn và phương pháp đo.</p><div class="table-scroll"><table><thead><tr><th>Đoạn</th><th>Chỉ số</th><th>Tham chiếu</th><th>Quan sát</th><th>Chênh lệch</th></tr></thead><tbody id="stat-rows"></tbody></table></div></section></section></main>
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <a class="brand" href="./index.html">TRAFFIC USAGE LAB STUDIO</a>
-      <span>Nền tảng phân tích giao thông</span>
-    </div>
-  </footer>
+  <script src="./layout.js?v=4.5"></script>
+  <main id="content"><section class="tool-page wrap traffic-extra"><div class="tool-heading"><h1>Thư viện số liệu</h1><p>Thống kê theo mã đoạn đường, chỉ số và thời gian. Nguồn lịch sử được hiển thị riêng, không phải số liệu trực tiếp.</p></div><section class="panel"><form id="stat-filter" class="traffic-extra-grid"><label>Đoạn đường<select id="stat-location"><option value="">Tất cả đoạn</option></select></label><label>Từ ngày<input type="date" id="stat-start"></label><label>Đến ngày<input type="date" id="stat-end"></label><button class="button button-primary">Tổng hợp</button></form><p id="stat-status" role="status"></p><a id="stat-ask" class="button button-outline" href="./assistant.html">Hỏi trợ lý về đoạn này</a> <a class="button button-outline" href="./library.html">Thư viện dữ liệu gốc</a></section><section class="panel"><h2>Dữ liệu đã công bố trên Internet</h2><p>Chỉ các nguồn đã được lưu/kiểm tra. Nguồn chưa có số liệu sẽ không được tự điền.</p><div id="published-list" class="source-list"></div></section><section class="panel"><h2>Đối chiếu mốc công bố lịch sử</h2><p>Chỉ quy đổi xe/giờ sang xe/phút khi có số đo lưu lượng cùng mã đoạn. Chênh lệch số học này chưa xác minh cùng hướng, làn và thời gian; không phải sai số camera.</p><div id="benchmark-list" class="source-list"></div></section><section class="panel"><h2>Tổng hợp dữ liệu tham chiếu và camera/IoT của bạn</h2><p>Chênh lệch = trung bình quan sát − trung bình tham chiếu. Cùng chỉ số, đơn vị và mã vị trí; vẫn cần kiểm tra thời điểm, hướng, làn và phương pháp đo.</p><div class="table-scroll"><table><thead><tr><th>Đoạn</th><th>Chỉ số</th><th>Tham chiếu</th><th>Quan sát</th><th>Chênh lệch</th></tr></thead><tbody id="stat-rows"></tbody></table></div></section></section></main>
+  <footer class="footer" data-layout="v4"></footer>
 </body>
 </html>

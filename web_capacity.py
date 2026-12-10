@@ -4,6 +4,14 @@ from threading import BoundedSemaphore
 from ai_runtime import setting
 
 AUTH_SLOTS = BoundedSemaphore(setting('TRAFFIC_AUTH_CONCURRENT', 1, 1, 2))
+BUSY_BODY = b'{"error":"Server busy"}'
+BUSY_RESPONSE = (
+    b'HTTP/1.1 503 Service Unavailable\r\n'
+    b'Connection: close\r\nRetry-After: 3\r\nCache-Control: no-store\r\n'
+    b'Content-Type: application/json\r\nX-Content-Type-Options: nosniff\r\n'
+    + f'Content-Length: {len(BUSY_BODY)}\r\n\r\n'.encode('ascii')
+    + BUSY_BODY
+)
 
 
 class BoundedHTTPServer(ThreadingHTTPServer):
@@ -22,7 +30,7 @@ class BoundedHTTPServer(ThreadingHTTPServer):
         if not self.slots.acquire(blocking=False):
             try:
                 request.settimeout(0.5)
-                request.sendall(b'HTTP/1.1 503 Service Unavailable\r\nConnection: close\r\nRetry-After: 3\r\nCache-Control: no-store\r\nContent-Type: application/json\r\nContent-Length: 23\r\n\r\n{"error":"Server busy"}')
+                request.sendall(BUSY_RESPONSE)
             except OSError:
                 pass
             finally:

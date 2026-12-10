@@ -5,57 +5,111 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trợ lý | TRAFFIC USAGE LAB STUDIO</title>
   <script src="./shell.js"></script>
-  <link rel="stylesheet" href="./style.css">
   
-  <script src="./common.js" defer></script><script src="./assistant.js?v=3.3" defer></script>
-  <link rel="stylesheet" href="./traffic-extra.css">
-  <link rel="icon" href="./traffic-icon.webp" type="image/webp">
-  <script src="./traffic-nav.js?v=3.2" defer></script>
-<link rel="stylesheet" href="./ultimate.css"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#10213a"><script src="./i18n-v31.js?v=3.3-brand1" defer></script><script src="./ultimate-shell.js?v=3.3-brand1" defer></script><link rel="stylesheet" href="./community.css?v=3.3"><script src="./community-shell.js?v=3.3" defer></script><link rel="stylesheet" href="./insights.css"><script src="./experience-plus.js" defer></script></head>
+  <script src="./common.js" defer></script><script src="./assistant.js?v=5.3" defer></script>
+  <link rel="icon" href="./brand/logo-mark.svg?v=5" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#262421"><script src="./i18n-v31.js?v=5.1" defer></script><script src="./ultimate-shell.js?v=4.4" defer></script><script src="./community-shell.js?v=4.4" defer></script><script src="./experience-plus.js?v=5.2" defer></script><link rel="apple-touch-icon" href="./brand/apple-touch-icon.png?v=5"><link rel="stylesheet" href="./css/tokens.css?v=5.2"><link rel="stylesheet" href="./css/base.css?v=5.2"><link rel="stylesheet" href="./css/components.css?v=5.3"><link rel="stylesheet" href="./css/pages/copilot.css?v=5.2"></head>
 <body>
   <a class="skip-link" href="#content">Đến nội dung</a>
-  <header class="header">
-    <div class="wrap header-inner">
-      <a class="brand" href="./index.html" aria-label="TRAFFIC USAGE LAB STUDIO, trang chủ">
-        <img class="traffic-icon" src="./traffic-icon.webp" alt="" width="42" height="42">
-        <span>TRAFFIC USAGE LAB STUDIO</span>
-      </a>
-      <nav aria-label="Điều hướng chính"><a href="./index.html">Tổng quan</a><a href="./map.html">Bản đồ</a><a href="./simulation.html">Mô phỏng &amp; VSL</a><a href="./forecast.html">Dự báo ML</a><a href="./camera.html">Camera AI</a><a href="./assistant.html" aria-current="page">Trợ lý</a><a href="./account.html">Tài khoản</a><a href="./library.html">Thư viện</a><a href="./admin.html" id="admin-nav" hidden>Quản trị</a></nav>
-      <button type="button" class="button button-outline theme-toggle" id="theme-toggle" aria-pressed="false">Giao diện tối</button>
-    </div>
-  </header>
-  <main id="content">
-    <section class="tool-page wrap">
-      <div class="tool-heading">
-        <h1>Trợ lý giao thông</h1>
-        <p>Hỏi về dữ liệu đã ghi nhận hoặc đính kèm kết quả đối chiếu từ thư viện.</p>
-      </div>
-      <div class="panel chat-panel">
-        <p id="assistant-status" class="status" role="status">Đang kiểm tra trợ lý AI…</p>
-        <p class="muted">Câu hỏi, lịch sử hội thoại và dữ liệu đối chiếu có thể được gửi tới GLM hoặc Gemini đã cấu hình. Không nhập mật khẩu, API key hoặc dữ liệu nhận dạng cá nhân.</p>
-        <p id="assistant-login" hidden><a class="account-link" href="./account.html">Đăng nhập để dùng GLM đầy đủ; khách vẫn tra cứu được số liệu.</a></p>
-        <div class="chat-log" id="chat-log" role="log" aria-label="Hội thoại" aria-live="polite"></div>
-        <form id="assistant-form" class="stack-form">
-          <div class="chat-context">
-            <label>Vị trí trên bản đồ<select id="assistant-location" disabled><option>Đang tải…</option></select></label>
-            <label>Vị trí đối chiếu<input id="compare-place" maxlength="100" placeholder="Tên hoặc mã vị trí"></label>
+  <script src="./layout.js?v=4.5"></script>
+  <main id="content" class="copilot-main" data-no-guide>
+    <div class="copilot" id="copilot" data-size="md">
+      <aside class="copilot-side" id="copilot-side" aria-label="Cuộc trò chuyện">
+        <button type="button" class="side-new" id="chat-new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span>Cuộc trò chuyện mới</span></button>
+        <p class="side-label">Gần đây</p>
+        <ul class="side-list" id="chat-list"></ul>
+        <p class="side-empty" id="chat-list-empty">Chưa có cuộc trò chuyện đã lưu.</p>
+        <div class="side-bottom">
+          <button type="button" class="side-item" id="open-settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Cài đặt</span></button>
+          <a class="side-item" href="./help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h0"/></svg><span>Trợ giúp</span></a>
+        </div>
+      </aside>
+      <div class="side-scrim" id="side-scrim" hidden></div>
+      <section class="copilot-chat" aria-labelledby="copilot-title">
+        <header class="chat-top">
+          <button type="button" class="icon-btn side-toggle" id="side-toggle" aria-controls="copilot-side" aria-expanded="false" aria-label="Danh sách cuộc trò chuyện"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+          <h1 id="copilot-title">Traffic Copilot</h1>
+          <span class="model-pill" id="model-pill">Đang kiểm tra…</span>
+          <span class="chat-top-spacer"></span>
+          <button type="button" class="icon-btn" id="chat-new-top" aria-label="Cuộc trò chuyện mới"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" class="icon-btn" id="open-settings-top" aria-label="Cài đặt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+        </header>
+        <div class="chat-scroll" id="chat-scroll">
+          <div class="chat-empty" id="chat-empty">
+            <img src="./brand/logo-mark.svg?v=5" alt="" width="56" height="56">
+            <h2>Hôm nay bạn muốn tìm hiểu gì?</h2>
+            <p>Hỏi về số liệu giao thông, mô phỏng hoặc gõ lệnh để mở công cụ.</p>
+            <div class="suggest-grid">
+              <button type="button" class="suggest" data-prompt="Giải thích số liệu và chênh lệch tại Cầu Nhật Tân; nêu giới hạn dữ liệu."><strong>Đối chiếu số liệu</strong><span>Cầu Nhật Tân: nguồn, số mẫu, chênh lệch</span></button>
+              <button type="button" class="suggest" data-prompt="Làm sao giảm hàng chờ ở một nút giao có luồng Bắc–Nam lớn hơn Đông–Tây?"><strong>Tối ưu đèn tín hiệu</strong><span>Gợi ý chia pha và chu kỳ khi lệch luồng</span></button>
+              <button type="button" class="suggest" data-prompt="Mô hình Digital Twin trong trang này tính lượt xe còn chờ như thế nào?"><strong>Hiểu mô phỏng</strong><span>Digital Twin tính hàng chờ ra sao</span></button>
+              <button type="button" class="suggest" data-prompt="Mở bản đồ"><strong>Mở bản đồ</strong><span>Lệnh điều hướng nhanh trong trang</span></button>
+            </div>
           </div>
-          <p class="status" id="compare-period" hidden></p>
-          <label>Tin nhắn<textarea id="question" rows="3" required maxlength="1200" placeholder="Nhập câu hỏi hoặc dùng mic"></textarea></label>
-          <p class="muted">Copilot: thử “Mở bản đồ”, “Mở thư viện”, “Chạy thuật toán Dijkstra”, “Mở mô phỏng”, “Tạo báo cáo giao thông” hoặc “Đọc kết quả cho tôi”. Lệnh chỉ điều hướng nội bộ; AI không tự thao tác quản trị.</p><div class="actions compact-actions">
-            <button type="button" class="button button-outline" id="voice-input" aria-pressed="false">Dùng mic</button>
-            <button type="submit" class="button button-primary" id="ask" disabled>Gửi</button>
+          <div class="chat-thread" id="chat-log" role="log" aria-live="polite" aria-label="Hội thoại"></div>
+        </div>
+        <form class="composer" id="assistant-form">
+          <div class="composer-box">
+            <div class="composer-context" id="composer-context"></div>
+            <label class="sr-only" for="question">Tin nhắn</label>
+            <textarea id="question" rows="1" maxlength="1200" placeholder="Hỏi Traffic Copilot…" required></textarea>
+            <div class="composer-row">
+              <button type="button" class="icon-btn" id="context-button" aria-label="Chọn vị trí và dữ liệu đối chiếu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button>
+              <span class="composer-hint" id="composer-hint"></span>
+              <button type="button" class="icon-btn" id="voice-input" aria-pressed="false" aria-label="Nhập bằng giọng nói"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+              <button type="submit" class="send-btn" id="ask" aria-label="Gửi" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+            </div>
           </div>
-          <p class="muted">Nhập giọng nói tiếng Việt, sửa văn bản trước khi gửi. Nếu trình duyệt xử lý nhận dạng online, âm thanh có thể được gửi tới dịch vụ nhận dạng của trình duyệt.</p><p class="status" id="voice-status" role="status"></p>
+          <p class="composer-note">Copilot có thể sai. Hãy kiểm tra số liệu quan trọng. Không nhập mật khẩu, API key hay dữ liệu cá nhân.</p>
+          <p class="sr-only" id="voice-status" role="status"></p>
+          <p class="sr-only" id="assistant-status" role="status"></p>
         </form>
-      </div>
-    </section>
-  </main>
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <a class="brand" href="./index.html">TRAFFIC USAGE LAB STUDIO</a>
-      <span>Nền tảng phân tích giao thông</span>
+      </section>
     </div>
-  </footer>
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <div class="settings-shell">
+        <header class="settings-head"><h2 id="settings-title">Cài đặt</h2><button type="button" class="icon-btn" id="settings-close" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+        <div class="settings-body">
+          <div class="settings-tabs" role="tablist" aria-label="Nhóm cài đặt">
+            <button type="button" role="tab" id="tab-general" aria-controls="pane-general" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Chung</span></button>
+            <button type="button" role="tab" id="tab-context" aria-controls="pane-context" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Ngữ cảnh</span></button>
+            <button type="button" role="tab" id="tab-data" aria-controls="pane-data" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg><span>Dữ liệu</span></button>
+          </div>
+          <div class="settings-panes">
+            <section role="tabpanel" id="pane-general" aria-labelledby="tab-general">
+              <div class="setting-row"><div><strong>Phong cách trả lời</strong><small>Độ dài và mức chi tiết của câu trả lời.</small></div>
+                <select id="set-style" aria-label="Phong cách trả lời"><option value="balanced">Cân bằng</option><option value="short">Ngắn gọn</option><option value="detailed">Chi tiết</option></select></div>
+              <div class="setting-row"><div><strong>Ngôn ngữ trả lời</strong><small>Mặc định theo ngôn ngữ giao diện.</small></div>
+                <select id="set-lang" aria-label="Ngôn ngữ trả lời"><option value="auto">Theo giao diện</option><option value="vi">Tiếng Việt</option><option value="en">English</option></select></div>
+              <div class="setting-row"><div><strong>Cỡ chữ hội thoại</strong></div>
+                <select id="set-size" aria-label="Cỡ chữ hội thoại"><option value="sm">Nhỏ</option><option value="md">Vừa</option><option value="lg">Lớn</option></select></div>
+              <label class="setting-row"><div><strong>Gửi bằng Enter</strong><small>Tắt để dùng Ctrl/⌘ + Enter; Shift + Enter luôn xuống dòng.</small></div>
+                <input type="checkbox" class="switch" id="set-enter" checked></label>
+              <label class="setting-row"><div><strong>Tự động đọc câu trả lời</strong><small>Dùng giọng đọc của trình duyệt.</small></div>
+                <input type="checkbox" class="switch" id="set-speak"></label>
+            </section>
+            <section role="tabpanel" id="pane-context" aria-labelledby="tab-context" hidden>
+              <div class="setting-row"><div><strong>Vị trí trên bản đồ</strong><small>Gửi hồ sơ vị trí kèm câu hỏi.</small></div>
+                <select id="assistant-location" disabled aria-label="Vị trí trên bản đồ"><option>Đang tải…</option></select></div>
+              <div class="setting-row"><div><strong>Vị trí đối chiếu</strong><small>Tên hoặc mã vị trí trong Thư viện để đính kèm số liệu.</small></div>
+                <input id="compare-place" maxlength="100" placeholder="Tên hoặc mã vị trí" aria-label="Vị trí đối chiếu"></div>
+              <p class="setting-note" id="compare-period" hidden></p>
+            </section>
+            <section role="tabpanel" id="pane-data" aria-labelledby="tab-data" hidden>
+              <label class="setting-row"><div><strong>Lưu lịch sử trên thiết bị</strong><small>Chỉ lưu trong trình duyệt này, không gửi lên máy chủ.</small></div>
+                <input type="checkbox" class="switch" id="set-save" checked></label>
+              <div class="setting-row"><div><strong>Xuất cuộc trò chuyện</strong><small>Tải cuộc trò chuyện đang mở dạng .txt.</small></div>
+                <button type="button" class="button button-outline" id="chat-export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Xuất</span></button></div>
+              <div class="setting-row"><div><strong>Xoá tất cả cuộc trò chuyện</strong><small>Không thể hoàn tác.</small></div>
+                <button type="button" class="button button-danger" id="chat-clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Xoá tất cả</span></button></div>
+              <div class="setting-row"><div><strong>Mô hình AI</strong><small id="settings-model">Đang kiểm tra…</small></div></div>
+              <p class="setting-note">Câu hỏi, lịch sử gần nhất và dữ liệu đối chiếu có thể được gửi tới GLM hoặc Gemini đã cấu hình trên máy chủ. Khách chỉ dùng diễn giải cục bộ. <a href="./account.html" id="assistant-login" hidden>Đăng nhập để dùng GLM.</a></p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </main>
+  <footer class="footer" data-layout="v4"></footer>
 </body>
 </html>

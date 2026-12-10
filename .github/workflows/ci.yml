@@ -1,0 +1,52 @@
+name: V4 checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      TRAFFIC_ARTIFACTS: ${{ runner.temp }}/traffic-visual
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Install test dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r tests/requirements-dev.txt
+          npm install --prefix .venv --no-save --ignore-scripts --no-audit --no-fund leaflet@1.9.4
+          .venv/bin/python -m playwright install --with-deps chromium
+      - name: Backend and JavaScript tests
+        run: |
+          .venv/bin/python -m pytest
+          for test in tests/test_*.js; do node "$test"; done
+      - name: Chromium smoke, feature, and visual tests
+        run: |
+          .venv/bin/python -m pytest tests/browser_v4.py
+          .venv/bin/python tests/browser_insights.py
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: traffic-visual
+          path: ${{ env.TRAFFIC_ARTIFACTS }}
+          if-no-files-found: ignore
+          retention-days: 14

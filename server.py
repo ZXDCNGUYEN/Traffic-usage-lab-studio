@@ -1,7 +1,7 @@
 """Run the local Traffic Usage Lab dashboard and Python APIs."""
 import argparse
 from getpass import getpass
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler
 import json
 import os
 from pathlib import Path
@@ -17,6 +17,7 @@ from lab_data import LabData, VISITOR_COOKIE, identifier
 from turnstile import ChallengeError, Turnstile
 import traffic_extensions as ext
 import ai_runtime as ai
+import ai_insight as insight
 import ultimate as v3
 import route_service
 import community
@@ -37,6 +38,32 @@ LAB = LabData(ACCOUNTS)
 TURNSTILE = Turnstile.from_environment()
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
 OFFLINE = False
+
+SECURITY_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(self), microphone=(self), geolocation=(), payment=(), usb=()",
+}
+CONTENT_SECURITY_POLICY = (
+    "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; "
+    "form-action 'self'; worker-src 'self'; "
+    "script-src 'self' https://unpkg.com/leaflet@1.9.4/dist/leaflet.js "
+    "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js "
+    "https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.2/dist/coco-ssd.min.js "
+    "https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js "
+    "https://challenges.cloudflare.com; "
+    "style-src 'self' https://unpkg.com/leaflet@1.9.4/dist/leaflet.css; style-src-attr 'unsafe-inline'; "
+    "img-src 'self' data: https://unpkg.com/leaflet@1.9.4/dist/images/ https://tile.openstreetmap.org; "
+    "frame-src https://challenges.cloudflare.com"
+)
+CONNECT_SOURCES = (
+    "'self' https://storage.googleapis.com/tfjs-models/ "
+    "https://teachablemachine.withgoogle.com https://api.open-meteo.com"
+)
+VERSIONED_ASSET_SUFFIXES = {
+    ".css", ".js", ".mjs", ".json", ".webmanifest", ".svg", ".png", ".webp",
+    ".ico", ".jpg", ".jpeg", ".woff", ".woff2",
+}
 
 SYSTEM_INSTRUCTION = (
     "Bạn là trợ lý tiếng Việt của nguyên mẫu Traffic Usage Lab. Chỉ dùng dữ liệu địa điểm "
@@ -160,11 +187,14 @@ class Handler(SimpleHTTPRequestHandler):
             f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}"
         }
 
+    def send_response(self, code, message=None):
+        self.response_status = code
+        super().send_response(code, message)
+
     def respond(self, status, payload, headers=None):
         data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(len(data)))
         for name, value in (headers or {}).items():
             self.send_header(name, value)
@@ -178,9 +208,28 @@ class Handler(SimpleHTTPRequestHandler):
         token = cookie_token(self.headers.get("Cookie"), VISITOR_COOKIE)
         return identifier(token) if token else None
 
+    def cache_control(self, file_path):
+        if self.command not in {"GET", "HEAD"} or self.response_status not in {200, 304}:
+            return "no-store"
+        url = urlsplit(self.path)
+        if url.path.startswith("/api/") or url.path == "/healthz":
+            return "no-store"
+        if file_path.suffix not in VERSIONED_ASSET_SUFFIXES or file_path == WEB / "sw-v3.js":
+            return "no-cache"
+        if parse_qs(url.query).get("v"):
+            return "public, max-age=31536000, immutable"
+        if WEB / "brand" in file_path.parents:
+            return "public, max-age=2592000"
+        return "no-cache"
+
     def end_headers(self):
-        if not urlsplit(self.path).path.startswith("/api/") and (urlsplit(self.path).path == "/" or urlsplit(self.path).path.endswith(".html")):
-            self.send_header("Cache-Control", "no-cache")
+        file_path = Path(self.translate_path(getattr(self, "path", "")))
+        # Only the library imports JSON directly from user-selected HTTPS sources.
+        connect_sources = "'self' https:" if file_path == WEB / "library.html" else CONNECT_SOURCES
+        self.send_header("Content-Security-Policy", f"{CONTENT_SECURITY_POLICY}; connect-src {connect_sources}")
+        for name, value in SECURITY_HEADERS.items():
+            self.send_header(name, value)
+        self.send_header("Cache-Control", self.cache_control(file_path))
         if getattr(self, "new_visitor_token", None):
             self.send_header("Set-Cookie", f"{VISITOR_COOKIE}={self.new_visitor_token}; Path=/; Max-Age=2592000; HttpOnly; SameSite=Strict")
         super().end_headers()
@@ -455,6 +504,33 @@ class Handler(SimpleHTTPRequestHandler):
                     raise ApiError(401, "Token thiết bị chưa hợp lệ.")
                 count = LAB.add_observations(device["owner_id"], device["code"], "iot", payload.get("location"), payload.get("readings"))
                 self.respond(201, {"saved": count})
+                return
+            if path == "/api/ai/insight":
+                user = self.signed_user
+                try:
+                    task, data = insight.validate(payload)
+                except insight.InsightError as error:
+                    raise ApiError(400, str(error)) from None
+                lang = "en" if payload.get("lang") == "en" else "vi"
+                def insight_local():
+                    return insight.local(task, data)
+                def insight_glm():
+                    ask, context = insight.question(task, data, lang)
+                    return {"answer": ai.ask_glm(insight.SYSTEM, ask, context, []), "model": ai.glm_model(),
+                            "checks": context["checks"]}
+                def insight_gemini():
+                    try:
+                        result = ask_gemini(insight.as_text(task, data, lang), None)
+                    except ApiError as error:
+                        if error.status != 502:
+                            raise
+                        raise ai.ProviderUnavailable(str(error), 120 if "giới hạn" in str(error) else 60) from None
+                    return {"answer": result["answer"], "model": result["model"], "checks": insight.checks(task, data)}
+                calls = {"GLM": insight_glm, "Gemini": insight_gemini}
+                available = [] if OFFLINE or user is None else ai.providers()
+                result = ai.route(user["id"], [(name, calls[name]) for name in available], insight_local) if available else insight_local()
+                result.setdefault("checks", insight.checks(task, data))
+                self.respond(200, result)
                 return
             if path != "/api/assistant":
                 raise ApiError(404, "Không tìm thấy API.")

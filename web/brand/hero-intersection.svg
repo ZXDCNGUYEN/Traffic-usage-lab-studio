@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" role="img" aria-labelledby="t">
+  <title id="t">Sơ đồ ngã tư nhìn từ trên xuống</title>
+  <!-- board -->
+  <rect width="480" height="400" rx="18" fill="#3a3733"/>
+  <!-- city blocks -->
+  <g fill="#e9e5d6">
+    <rect x="14" y="14" width="168" height="134" rx="8"/>
+    <rect x="298" y="14" width="168" height="134" rx="8"/>
+    <rect x="14" y="252" width="168" height="134" rx="8"/>
+    <rect x="298" y="252" width="168" height="134" rx="8"/>
+  </g>
+  <!-- buildings -->
+  <g fill="#d6d0bc">
+    <rect x="30" y="30" width="58" height="46" rx="4"/><rect x="98" y="30" width="68" height="30" rx="4"/>
+    <rect x="98" y="70" width="40" height="46" rx="4"/><rect x="314" y="30" width="80" height="40" rx="4"/>
+    <rect x="404" y="30" width="46" height="70" rx="4"/><rect x="314" y="80" width="50" height="52" rx="4"/>
+    <rect x="30" y="268" width="46" height="70" rx="4"/><rect x="86" y="300" width="80" height="70" rx="4"/>
+    <rect x="314" y="300" width="60" height="70" rx="4"/><rect x="384" y="268" width="66" height="40" rx="4"/>
+  </g>
+  <!-- trees -->
+  <g fill="#739552">
+    <circle cx="160" cy="128" r="10"/><circle cx="140" cy="132" r="7"/><circle cx="58" cy="108" r="9"/>
+    <circle cx="430" cy="128" r="9"/><circle cx="404" cy="124" r="6"/><circle cx="420" cy="350" r="11"/>
+    <circle cx="398" cy="364" r="7"/><circle cx="44" cy="362" r="8"/>
+  </g>
+  <!-- lane centre lines -->
+  <g stroke="#f2c94c" stroke-width="3" stroke-dasharray="14 10" fill="none">
+    <path d="M0 200H154M326 200H480"/>
+    <path d="M240 0V120M240 280V400"/>
+  </g>
+  <!-- zebra crossings -->
+  <g fill="#f4f1e8">
+    <!-- north crossing -->
+    <rect x="194" y="126" width="6" height="18" rx="1"/><rect x="206" y="126" width="6" height="18" rx="1"/><rect x="218" y="126" width="6" height="18" rx="1"/><rect x="230" y="126" width="6" height="18" rx="1"/>
+    <rect x="244" y="126" width="6" height="18" rx="1"/><rect x="256" y="126" width="6" height="18" rx="1"/><rect x="268" y="126" width="6" height="18" rx="1"/><rect x="280" y="126" width="6" height="18" rx="1"/>
+    <!-- south crossing -->
+    <rect x="194" y="256" width="6" height="18" rx="1"/><rect x="206" y="256" width="6" height="18" rx="1"/><rect x="218" y="256" width="6" height="18" rx="1"/><rect x="230" y="256" width="6" height="18" rx="1"/>
+    <rect x="244" y="256" width="6" height="18" rx="1"/><rect x="256" y="256" width="6" height="18" rx="1"/><rect x="268" y="256" width="6" height="18" rx="1"/><rect x="280" y="256" width="6" height="18" rx="1"/>
+    <!-- west crossing -->
+    <rect x="160" y="156" width="18" height="6" rx="1"/><rect x="160" y="168" width="18" height="6" rx="1"/><rect x="160" y="180" width="18" height="6" rx="1"/><rect x="160" y="192" width="18" height="6" rx="1"/>
+    <rect x="160" y="204" width="18" height="6" rx="1"/><rect x="160" y="216" width="18" height="6" rx="1"/><rect x="160" y="228" width="18" height="6" rx="1"/>
+    <!-- east crossing -->
+    <rect x="302" y="156" width="18" height="6" rx="1"/><rect x="302" y="168" width="18" height="6" rx="1"/><rect x="302" y="180" width="18" height="6" rx="1"/><rect x="302" y="192" width="18" height="6" rx="1"/>
+    <rect x="302" y="204" width="18" height="6" rx="1"/><rect x="302" y="216" width="18" height="6" rx="1"/><rect x="302" y="228" width="18" height="6" rx="1"/>
+  </g>
+  <!-- counting line (detector) -->
+  <path d="M326 214H480" stroke="#2fd9a0" stroke-width="3" stroke-dasharray="4 5"/>
+  <circle cx="452" cy="214" r="9" fill="#2fd9a0"/><path d="M448 214l3 3 6-6" stroke="#10302a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- cars: body + windscreen -->
+  <g>
+    <rect x="252" y="40" width="24" height="42" rx="6" fill="#ff5a4e"/><rect x="256" y="68" width="16" height="8" rx="2" fill="#2b1e1c" opacity=".55"/>
+    <rect x="204" y="300" width="24" height="42" rx="6" fill="#ffb020"/><rect x="208" y="306" width="16" height="8" rx="2" fill="#2b2210" opacity=".55"/>
+    <rect x="360" y="222" width="44" height="24" rx="6" fill="#f4f1e8"/><rect x="366" y="226" width="8" height="16" rx="2" fill="#2a2a2a" opacity=".5"/>
+    <rect x="420" y="222" width="44" height="24" rx="6" fill="#2fd9a0"/><rect x="426" y="226" width="8" height="16" rx="2" fill="#10302a" opacity=".5"/>
+    <rect x="60" y="156" width="44" height="24" rx="6" fill="#5b85ff"/><rect x="92" y="160" width="8" height="16" rx="2" fill="#141d3a" opacity=".5"/>
+    <rect x="114" y="156" width="44" height="24" rx="6" fill="#f4f1e8"/><rect x="146" y="160" width="8" height="16" rx="2" fill="#2a2a2a" opacity=".5"/>
+  </g>
+  <!-- signal heads -->
+  <g>
+    <rect x="164" y="98" width="16" height="40" rx="5" fill="#1c1a18"/>
+    <circle cx="172" cy="107" r="4" fill="#4a2522"/><circle cx="172" cy="118" r="4" fill="#4a3c1d"/><circle cx="172" cy="129" r="4.5" fill="#53d769"/>
+    <rect x="300" y="262" width="16" height="40" rx="5" fill="#1c1a18"/>
+    <circle cx="308" cy="271" r="4.5" fill="#ff5a4e"/><circle cx="308" cy="282" r="4" fill="#4a3c1d"/><circle cx="308" cy="293" r="4" fill="#1f3a26"/>
+  </g>
+</svg>

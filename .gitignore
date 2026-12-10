@@ -13,3 +13,8 @@ web/models/
 *.db-*
 backups/
 *.backup
+
+# local backups / screenshots
+backup-before-v4/
+.screenshots/
+.DS_Store

@@ -1,4 +1,4 @@
-"""Additive HTTPS deployment adapter; local server.py is unchanged."""
+"""HTTPS deployment adapter for the shared Traffic Usage Lab handler."""
 import os
 import re
 from pathlib import Path
@@ -19,8 +19,6 @@ class OnlineHandler(app.Handler):
         super().send_header(keyword, value)
 
     def end_headers(self):
-        self.send_header('X-Content-Type-Options', 'nosniff')
-        self.send_header('Referrer-Policy', 'strict-origin-when-cross-origin')
         self.send_header('Strict-Transport-Security', 'max-age=86400')
         super().end_headers()
 

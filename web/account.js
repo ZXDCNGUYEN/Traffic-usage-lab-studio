@@ -190,4 +190,4 @@ getJson("./api/account").then(data => {
   siteKey = data.turnstile.siteKey;
   testing = data.turnstile.testing;
   return showAccount(data.user);
-}).catch(error => { accountStatus.textContent = error.message; });
+}).catch(error => { authPanel.hidden = false; accountStatus.textContent = error.message; });

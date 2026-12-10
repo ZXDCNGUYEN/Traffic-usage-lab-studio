@@ -1,0 +1,6 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "browser: Chromium tests that use the application over HTTP",
+    "visual: screenshot comparisons in Chromium",
+]

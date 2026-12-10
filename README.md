@@ -129,6 +129,41 @@ py server.py --offline
 
   Thiết bị tính khoảng cách siêu âm và gửi số đo theo cm. Tạo lại token sẽ hủy token cũ. Bản chạy local chỉ nghe loopback. Kết nối một thiết bị qua mạng cần cấu hình máy chủ phù hợp với phần cứng và kết nối HTTPS. Phần VSL trong gói này dùng để xem dữ liệu mô phỏng.
 
+## Chạy kiểm thử V4
+
+Cần Python 3.12+ và Node.js. Trên macOS hoặc Linux, chạy từ thư mục chứa `server.py`.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r tests/requirements-dev.txt
+npm install --prefix .venv --no-save --ignore-scripts --no-audit --no-fund leaflet@1.9.4
+.venv/bin/python -m playwright install chromium
+.venv/bin/python -m pytest
+for test in tests/test_*.js; do node "$test" || exit; done
+TRAFFIC_ARTIFACTS=.screenshots/v4 .venv/bin/python -m pytest tests/browser_v4.py
+.venv/bin/python tests/browser_insights.py
+```
+
+Trên Windows PowerShell, tạo môi trường bằng `py -m venv .venv` và thay `.venv/bin/python` bằng `.venv\Scripts\python.exe`. Chạy hai tệp JS bằng `node tests/test_insights.js` và `node tests/test_twin.js`. Đặt `$env:TRAFFIC_ARTIFACTS = '.screenshots/v4'` trước lệnh pytest dành cho trình duyệt.
+
+Playwright mở 20 trang trên máy chủ localhost và dùng SQLite tạm. Các bài kiểm tra Camera, Turnstile, OpenStreetMap và Open-Meteo dùng thiết bị hoặc phản hồi mô phỏng. Smoke test kiểm tra cả trạng thái Camera dành cho khách và Dự báo chưa cấu hình. Thêm `-m "not visual"` vào lệnh pytest dành cho trình duyệt để chỉ chạy smoke test và kiểm tra tính năng.
+
+Bộ hồi quy chụp sáu trang ở chiều rộng 1280 và 390 pixel, với cả giao diện sáng và tối. Cùng một phiên bản Chromium dựng bộ ảnh `reference` từ commit trong `tests/visual-reference.txt` và bộ ảnh `current` từ mã hiện tại. Thư mục `diff` chứa các ảnh vượt ngưỡng sai khác 0,1% pixel. Sau khi duyệt thay đổi giao diện có chủ đích, cập nhật tệp tham chiếu bằng commit chứa thay đổi trong lịch sử repo. Có thể đặt `TRAFFIC_VISUAL_REF` để thử với một commit khác. GitHub Actions chạy các kiểm thử khi có pull request vào `main` hoặc push lên `main`, rồi lưu bộ ảnh trong artifact `traffic-visual`.
+
+### Rà soát khả năng truy cập và ngôn ngữ
+
+Lighthouse trong bộ audit cần Node.js 22.19 trở lên.
+
+```sh
+npm install --prefix .venv --no-save --ignore-scripts --no-audit --no-fund leaflet@1.9.4 lighthouse@13.8.0 axe-core@4.14.1
+.venv/bin/python -m pytest -s tests/audit_v4.py
+.venv/bin/python -m pytest tests/browser_i18n.py
+```
+
+Audit ghi điểm Lighthouse mobile và kết quả axe ở 1280px sáng, 390px tối vào `.screenshots/v4-audit/`. Báo cáo ngôn ngữ ghi các chuỗi cần rà soát trong `.screenshots/v4-i18n/english-inventory.json`. Dùng `translate="no"` cho tên riêng hoặc dữ liệu nguồn cần giữ nguyên. Đặt `TRAFFIC_I18N_STRICT=1` để coi các chuỗi còn lại là lỗi khi chạy bài kiểm tra tiếng Anh.
+
+Gắn `data-i18n="key"` vào phần tử chỉ chứa văn bản và giữ văn bản tiếng Việt trong HTML để dự phòng. Các thuộc tính như `aria-label` dùng `data-i18n-aria-label="key"`. Khai báo cùng khoá trong `web/i18n/vi.json` và `web/i18n/en.json`. Pytest kiểm tra sự tương ứng của hai bộ khoá và phát hiện khoá HTML bị thiếu.
+
 ## Cập nhật từ bản trước
 
 Dừng máy chủ cũ rồi sao chép `data/accounts.sqlite3` từ bản cũ nếu muốn giữ tài khoản và mã camera đã tạo. Sao chép các tệp cấu hình và dữ liệu bạn đã điền vào đúng vị trí tương ứng. Bản mới tự tạo thêm các bảng khi khởi động.

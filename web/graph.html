@@ -5,31 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Thuật toán mạng giao thông | TRAFFIC USAGE LAB STUDIO</title>
   <script src="./shell.js"></script>
-  <link rel="stylesheet" href="./style.css">
   
   <script src="./common.js" defer></script><script src="./graph.js" defer></script>
-  <link rel="stylesheet" href="./traffic-extra.css">
-  <link rel="icon" href="./traffic-icon.webp" type="image/webp">
-  <script src="./traffic-nav.js?v=3.2" defer></script>
-<link rel="stylesheet" href="./ultimate.css"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#10213a"><script src="./i18n-v31.js?v=3.3-brand1" defer></script><script src="./ultimate-shell.js?v=3.3-brand1" defer></script><link rel="stylesheet" href="./community.css?v=3.3"><script src="./community-shell.js?v=3.3" defer></script><link rel="stylesheet" href="./insights.css"><script src="./experience-plus.js" defer></script></head>
+  <link rel="icon" href="./brand/logo-mark.svg?v=5" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#262421"><script src="./i18n-v31.js?v=5.1" defer></script><script src="./ultimate-shell.js?v=4.4" defer></script><script src="./community-shell.js?v=4.4" defer></script><script src="./experience-plus.js?v=5.2" defer></script><script src="./ai-insight.js?v=5.2" defer></script><link rel="apple-touch-icon" href="./brand/apple-touch-icon.png?v=5"><link rel="stylesheet" href="./css/tokens.css?v=5.2"><link rel="stylesheet" href="./css/base.css?v=5.2"><link rel="stylesheet" href="./css/components.css?v=5.3"></head>
 <body>
   <a class="skip-link" href="#content">Đến nội dung</a>
-  <header class="header">
-    <div class="wrap header-inner">
-      <a class="brand" href="./index.html" aria-label="TRAFFIC USAGE LAB STUDIO, trang chủ">
-        <img class="traffic-icon" src="./traffic-icon.webp" alt="" width="42" height="42">
-        <span>TRAFFIC USAGE LAB STUDIO</span>
-      </a>
-      <nav aria-label="Điều hướng chính"><a href="./index.html">Tổng quan</a><a href="./map.html">Bản đồ</a><a href="./simulation.html">Mô phỏng &amp; VSL</a><a href="./forecast.html">Dự báo ML</a><a href="./camera.html">Camera AI</a><a href="./assistant.html">Trợ lý</a><a href="./account.html">Tài khoản</a><a href="./library.html">Thư viện</a><a href="./admin.html" id="admin-nav" hidden>Quản trị</a></nav>
-      <button type="button" class="button button-outline theme-toggle" id="theme-toggle" aria-pressed="false">Giao diện tối</button>
-    </div>
-  </header>
-  <main id="content"><section class="tool-page wrap traffic-extra"><div class="tool-heading"><h1>Thuật toán mạng giao thông</h1></div><p>Phòng thí nghiệm đồ thị có hướng. Các trọng số, năng lực và nút dưới đây là dữ liệu giả lập, không phải lộ trình ngoài đời hay lệnh điều hành.</p><section class="panel"><form id="graph-form" class="traffic-extra-grid"><label>Thuật toán<select id="algorithm"><option value="bfs">BFS – ít cạnh nhất</option><option value="dfs">DFS – khả năng kết nối</option><option value="dijkstra">Dijkstra – thời gian thấp nhất</option><option value="tarjan">Tarjan – thành phần liên thông mạnh</option><option value="flow">Luồng cực đại – năng lực mạng</option></select></label><label>Điểm đầu<select id="graph-start"></select></label><label>Điểm cuối<select id="graph-end"></select></label><label><span>Giả lập đóng đường</span><select id="graph-closed"><option value="">Không đóng</option></select></label><button class="button button-primary">Chạy thuật toán</button></form><p id="graph-explain" class="status" role="status"></p><svg class="network-svg" id="graph-svg" viewBox="0 0 600 310" role="img" aria-label="Mạng giao thông giả lập"></svg><p>Cam: cạnh hoặc nút được chọn. Mỗi cạnh ghi phút / xe/phút.</p><pre id="graph-result" aria-live="polite"></pre></section><section class="panel"><h2>Thay đổi kịch bản</h2><p>Chỉnh thời gian hoặc công suất trên từng cạnh để thử ùn tắc giả lập, sau đó chạy lại.</p><div class="table-scroll"><table><thead><tr><th>Cạnh</th><th>Phút</th><th>Xe/phút</th></tr></thead><tbody id="graph-edges"></tbody></table></div></section><a href="./simulation.html">Quay lại mô phỏng & VSL</a></section></main>
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <a class="brand" href="./index.html">TRAFFIC USAGE LAB STUDIO</a>
-      <span>Nền tảng phân tích giao thông</span>
-    </div>
-  </footer>
+  <script src="./layout.js?v=4.5"></script>
+  <main id="content"><section class="tool-page wrap traffic-extra"><div class="tool-heading"><h1>Thuật toán mạng giao thông</h1><p>Phòng thí nghiệm đồ thị có hướng. Các trọng số, năng lực và nút dưới đây là dữ liệu giả lập, không phải lộ trình ngoài đời hay lệnh điều hành.</p></div><section class="panel"><form id="graph-form" class="traffic-extra-grid"><label>Thuật toán<select id="algorithm"><option value="bfs">BFS – ít cạnh nhất</option><option value="dfs">DFS – khả năng kết nối</option><option value="dijkstra">Dijkstra – thời gian thấp nhất</option><option value="tarjan">Tarjan – thành phần liên thông mạnh</option><option value="flow">Luồng cực đại – năng lực mạng</option></select></label><label>Điểm đầu<select id="graph-start"></select></label><label>Điểm cuối<select id="graph-end"></select></label><label><span>Giả lập đóng đường</span><select id="graph-closed"><option value="">Không đóng</option></select></label><button class="button button-primary">Chạy thuật toán</button></form><p id="graph-explain" class="status" role="status"></p><svg class="network-svg" id="graph-svg" viewBox="0 0 600 310" role="img" aria-label="Mạng giao thông giả lập"></svg><p>Cam: cạnh hoặc nút được chọn. Mỗi cạnh ghi phút / xe/phút.</p><pre id="graph-result" aria-live="polite"></pre></section><section class="panel"><h2>Thay đổi kịch bản</h2><p>Chỉnh thời gian hoặc công suất trên từng cạnh để thử ùn tắc giả lập, sau đó chạy lại.</p><div class="table-scroll"><table><thead><tr><th>Cạnh</th><th>Phút</th><th>Xe/phút</th></tr></thead><tbody id="graph-edges"></tbody></table></div></section><a href="./simulation.html">Quay lại mô phỏng & VSL</a></section></main>
+  <footer class="footer" data-layout="v4"></footer>
 </body>
 </html>
